@@ -16,21 +16,15 @@ These are the assumptions we make when using this system OOB
 
 2. Assumption 2
 
-## Out of the Box Components
+## Components Included Out of the Box
 The toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
+
 
 ### Analysis Utility
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes that have already been analyzed from the state management database, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
-```console
-user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
+See the [`How to use Out of the Box Functionality`](https://github.com/carbonblack/cbc-binary-toolkit/wiki/UserGuide#analysis-utility) section below for instructions.
 
-user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.json
-
-user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
-```
-
-For all command line options, see the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal.
 
 #### How the Analysis Utility example steps through execution
 The example analysis utility
@@ -67,6 +61,19 @@ These are details of the YARA engine we included
 What YARA is
 Changing the rules
 Where to find good rules
+
+## How to use Out of the Box Functionality
+
+```console
+user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
+
+user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.json
+
+user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
+```
+
+For all command line options, see the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal.
+
 
 ## Roughly expected performance 
 
