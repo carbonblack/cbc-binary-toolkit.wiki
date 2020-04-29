@@ -67,17 +67,50 @@ This method is called by the toolkit when asked to clear the database.  It erase
 
 * `timestamp` (type: `str`) - The timestamp acting as the base time for this operation, specified in ISO 8601 format.  All item hash/engine name/checkpoint records with timestamps previous to this one shall be erased from the data store by this method.
 
-**Returns:** Nothing
+**Returns:** Nothing.
 
 ### add_report_item method
 
 `def add_report_item(self, severity, engine_name, data):`
 
+This method is called by the toolkit when a new report item (containing IOC records) is to be recorded for later transmission to the Carbon Black Cloud server.  It should save this report item in the data store, in a list segregated by engine name and severity level.
+
+The report data received by this method must be treated as _opaque data_ by the persistor. For example, a persistor might serialize it to JSON format before adding it to the data store in a field capable of storing long strings.
+
+**Parameters:**
+
+* `severity` (type: `int`) - The severity level associated with the report item. This value is always between 1 and 10, inclusive.
+* `engine_name` (type: `str`) - The analysis engine name associated with this report item.
+* `data` (type: `dict`) - The report item to be stored.  This item must be treated as _opaque data_ by the persistor.
+
+**Returns:** Nothing.
+
 ### get_current_report_items method
 
 `def get_current_report_items(self, severity, engine_name):`
+
+This method is called by the toolkit when formatting an actual report to be sent to the Carbon Black Cloud server.  It should return _all_ saved report items that are currently in the data store for the given engine name and severity level.
+
+The report data retrieved and returned by this method must be treated as _opaque data_ by the persistor, and _must_ be returned in _exactly the same format_ as it was stored with `add_report_item`.  For example, a persistor might retrieve the item as a string from the data store, then deserialize it as JSON data before returning it.
+
+**Parameters:**
+
+* `severity` (type: `int`) - The severity level associated with the report items to be retrieved. This value is always between 1 and 10, inclusive.
+* `engine_name` (type: `str`) - The analysis engine name associated with the report items to be retrieved.
+
+**Returns:**
+
+(type: `list`) A list of `dict` values, each of which represents a report item that was previously saved with `add_report_item`.  This list may be returned in arbitrary order.  If no such report items exist, or if a runtime exception is handled, the empty list must be returned.
 
 ### clear_report_items method
 
 `def clear_report_items(self, severity, engine_name):`
 
+This method is called by the toolkit after a report has been sent to the Carbon Black Cloud server, to erase the report data just sent from the data store so that it is not mistakenly sent again.  The reason for retaining the report items is, in the event of a crash of the toolkit, those report items will be sent to the server the next time the toolkit is started.  This method must remove _all_ the saved report items that are currently in the data store for the given engine name and severity level.
+
+**Parameters:**
+
+* `severity` (type: `int`) - The severity level associated with the report items to be cleared. This value is always between 1 and 10, inclusive.
+* `engine_name` (type: `str`) - The analysis engine name associated with the report items to be cleared.
+
+**Returns:** Nothing.
