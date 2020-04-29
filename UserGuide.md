@@ -10,7 +10,9 @@ This guide is for those who want to get up and running with the built-in functio
 ## Assumptions  
 These are the assumptions we make when using this system OOB
 1. The Toolkit has been installed via pip
+
 `pip install cbc-binary-toolkit` 
+
 2. Assumption 2
 
 ## Out of the Box Functionality
