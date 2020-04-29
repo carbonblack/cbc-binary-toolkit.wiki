@@ -1,5 +1,6 @@
 
 
+
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
@@ -26,7 +27,7 @@ user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.json
 user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
 ```
 
-See the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal to see all command line options.
+For all command line options, see the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal.
 
 #### How the Analysis Utility example steps through execution
 The example analysis utility
@@ -34,7 +35,14 @@ The example analysis utility
 2. Initializes the necessary components (put link to components/ maybe diagram), then
 3. Executes your desired functionality: `analyze`, `clear`, or `restart`.  
 
-If you choose to `analyze` hashes, the toolkit then communicates with the Unified Binary Store (UBS), gives the analysis engine the metadata retrieved from the UBS, accepts analysis results from the analysis engine, and stores then sends the analysis results to a Feed specified by Feed ID in your configuration file.
+If you choose to `analyze` hashes, the toolkit then 
+
+4. Communicates with the Unified Binary Store (UBS), 
+5. Gives the analysis engine the metadata retrieved from the UBS, 
+6. Accepts analysis results from the analysis engine
+7. Stores then sends the analysis results to a Feed 
+
+The feed that analysis results are sent to is specified by Feed ID in your configuration file.
 
 #### Data Flow for  Analysis Utility's`analyze` command
 
