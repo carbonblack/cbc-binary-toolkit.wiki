@@ -20,7 +20,7 @@ The analysis utility is your entry point to the toolkit. Through command line ar
 
 `cbc-binary-analysis analyze --file path/to/hashes.csv`
 `cbc-binary-analysis analyze --file path/to/hashes.json`
-`cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
+`cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]`
 
 See the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal to see all command line options.
 
