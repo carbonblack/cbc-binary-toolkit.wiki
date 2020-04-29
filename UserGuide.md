@@ -19,7 +19,9 @@ The toolkit can be run with minimal configuration out of the box. We've included
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes that have already been analyzed from the state management database, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
 `cbc-binary-analysis analyze --file path/to/hashes.csv`
+
 `cbc-binary-analysis analyze --file path/to/hashes.json`
+
 `cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]`
 
 See the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal to see all command line options.
