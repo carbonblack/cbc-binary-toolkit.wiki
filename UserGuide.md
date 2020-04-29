@@ -18,7 +18,7 @@ The toolkit can be run with minimal configuration out of the box. We've included
 ### Analysis Utility
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes that have already been analyzed from the state management database, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
-```
+```console
 cbc-binary-analysis analyze --file path/to/hashes.csv
 
 cbc-binary-analysis analyze --file path/to/hashes.json
