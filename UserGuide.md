@@ -2,6 +2,7 @@
 
 
 
+
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
@@ -34,8 +35,8 @@ The example analysis utility
 
 If you choose to `analyze` hashes, the toolkit then 
 
-4. Communicates with the Unified Binary Store (UBS), 
-5. Gives the analysis engine the metadata retrieved from the UBS, 
+4. Communicates with the Unified Binary Store (UBS)
+5. Gives the metadata retrieved from the UBS to the analysis engine
 6. Accepts analysis results from the analysis engine
 7. Stores then sends the analysis results to a Feed 
 
