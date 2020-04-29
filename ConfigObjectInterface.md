@@ -17,7 +17,7 @@ Returns a configuration property in its "native" type (such as string or integer
 
 **Returns:**
 
-(type `object`) The configuration value, either as specified in the configuration file, or defaulted if it did not exist.
+(type: `object`) The configuration value, either as specified in the configuration file, or defaulted if it did not exist.
 
 ### string method
 
@@ -31,7 +31,7 @@ Returns a configuration property as a string, raising an exception if it isn't s
 
 **Returns:**
 
-(type `str`) The configuration value, either specified in the configuration file.
+(type: `str`) The configuration value, either specified in the configuration file.
 
 **Raises:**
 
@@ -50,4 +50,4 @@ Returns a configuration property as a string, defaulting it if it isn't specifie
 
 **Returns:**
 
-(type `str`) The configuration value, either as specified in the configuration file, or defaulted if it did not exist.
+(type: `str`) The configuration value, either as specified in the configuration file, or defaulted if it did not exist.
