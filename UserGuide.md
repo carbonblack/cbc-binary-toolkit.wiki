@@ -1,4 +1,5 @@
 
+
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
@@ -27,6 +28,9 @@ The example analysis utility
 
 If you choose to `analyze` hashes, the toolkit then communicates with the Unified Binary Store (UBS), gives the analysis engine the metadata retrieved from the UBS, accepts analysis results from the analysis engine, and stores then sends the analysis results to a Feed specified by Feed ID in your configuration file.
 
+#### Data Flow for  Analysis Utility's`analyze` command
+
+![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/BAT_Data_Flow.jpeg)
 ### Built-in State Management Database
 We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
@@ -60,6 +64,3 @@ Where to find good rules
 # How to use configuration file 
 
 # Where to go for more detailed info 
-
-# Data Flow within the Toolkit
-[[images/BAT_Data_Flow.jpeg]]
