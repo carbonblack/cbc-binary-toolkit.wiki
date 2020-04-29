@@ -19,7 +19,7 @@ The analysis utility is your entry point to the toolkit. Through command line ar
 
 See the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal to see all command line options.
 
-#### How the Analysis Utility example works
+#### How the Analysis Utility example steps through execution
 The example analysis utility
 1. Loads your configuration file (put link to configuring the file)
 2. Initializes the necessary components (put link to components/ maybe diagram), then
