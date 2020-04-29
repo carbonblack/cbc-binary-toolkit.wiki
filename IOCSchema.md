@@ -1,6 +1,6 @@
-## The Indication of Compromise Schema
+## The Indicator of Compromise Schema
 
-This schema is used within an [engine response](EngineResponseSchema) to indicate a specific indication of compromise (IOC) found within an analyzed item.  It contains the following propeties:
+This schema is used within an [engine response](EngineResponseSchema) to represent an indicator of compromise (IOC) found within an analyzed item.  It contains the following properties:
 
 * `id:` (type: `str`) - Specific identifier for this IOC.
 * `match_type:` (type: `str`) - Must be one of the following values:
