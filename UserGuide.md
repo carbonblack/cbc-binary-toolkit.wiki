@@ -1,45 +1,57 @@
+
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
-## How to use the out of the box functionality of the Binary Analysis Toolkit 
+# How to use the out of the box functionality of the Binary Analysis Toolkit 
 
-### Assumptions  
+## Assumptions  
 These are the assumptions we make when using this system OOB
-1. Assumption 1
+1. The Toolkit has been installed via pip
+`pip install cbc-binary-toolkit` 
 2. Assumption 2
-### What’s provided OOB 
 
-#### Built-in State Management Database
+## Out of the Box Functionality
+The toolkit can be run with minimal configuration out of the box. We've included an example analysis utility that uses a built-in state management database and YARA analysis engine to show what is possible. 
+
+### Analysis Utility
+The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes that have already been analyzed from the state management database, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
+
+See the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal to see all command line options.
+
+#### Analysis Utility Workflow
+The example analysis utility loads your configuration file (put link to configuring the file), initializes the necessary components (put link to components/ maybe diagram), and then executes your desired functionality: `analyze`, `clear`, or `restart`.  
+
+### Built-in State Management Database
 We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
  1. `run_state`: tracks checkpoints as hashes travel through the toolkit
 
  2. `report_item`: stores Reports queued for dispatch to the Carbon Black Cloud.
 
-#### Using the Built-in State Management Database
+### Using the Built-in State Management Database
 This is how you use the persistor
 
-#### Example YARA Analysis Engine 
+### Example YARA Analysis Engine 
 These are details of the YARA engine we included
 
-#### How to use the example YARA Analysis Engine
+### How to use the example YARA Analysis Engine
 What YARA is
 Changing the rules
 Where to find good rules
 
-### Roughly expected performance 
+## Roughly expected performance 
 
-## Configuring CBAPI credentials 
+# Configuring CBAPI credentials 
 
-## Configuring YARA rules 
+# Configuring YARA rules 
 
-## Links to repos with good rules 
+# Links to repos with good rules 
 
-## How to get binaries? 
+# How to get binaries? 
 
-## How to create feeds 
+# How to create feeds 
 
-## How to use configuration file 
+# How to use configuration file 
 
-## Where to go for more detailed info 
+# Where to go for more detailed info 
