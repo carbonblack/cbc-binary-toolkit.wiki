@@ -1,6 +1,7 @@
 
 
 
+
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
@@ -15,7 +16,7 @@ These are the assumptions we make when using this system OOB
 
 2. Assumption 2
 
-## Out of the Box Functionality
+## Out of the Box Components
 The toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
 
 ### Analysis Utility
