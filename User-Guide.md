@@ -8,8 +8,11 @@ This guide is for those who want to get up and running with the built-in functio
 
 ### What’s provided OOB 
 
-#### State, 
-#### YARA 
+1.  State Management (Persistor) Database
+* We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables, `run_state`, which tracks `checkpoints`, and `report_item`, which stores Reports queued for dispatch to the Carbon Black Cloud.
+
+** Run State
+2.  YARA 
 
 ### Roughly expected performance 
 
