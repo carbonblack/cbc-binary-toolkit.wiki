@@ -5,14 +5,20 @@ This guide is for those who want to get up and running with the built-in functio
 ## How to use the out of the box functionality of the Binary Analysis Toolkit 
 
 ### Assumptions  
-
+These are the assumptions we make when using this system OOB
+1. Assumption 1
+2. Assumption 2
 ### What’s provided OOB 
 
-1.  State Management (Persistor) Database
-* We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables, `run_state`, which tracks `checkpoints`, and `report_item`, which stores Reports queued for dispatch to the Carbon Black Cloud.
+#### State Management (Persistor) Database
+We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
-** Run State
-2.  YARA 
+ 1. `run_state`: tracks checkpoints as hashes travel through the toolkit
+
+ 2. `report_item`: stores Reports queued for dispatch to the Carbon Black Cloud.
+
+
+YARA 
 
 ### Roughly expected performance 
 
