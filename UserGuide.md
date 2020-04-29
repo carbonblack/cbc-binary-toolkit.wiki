@@ -13,7 +13,7 @@ These are the assumptions we make when using this system OOB
 2. Assumption 2
 
 ## Out of the Box Functionality
-The toolkit can be run with minimal configuration out of the box. We've included an example *Analysis Utility* that uses a *Built-in State Management Database* and *YARA Analysis Engine* to show what is possible. 
+The toolkit can be run with minimal configuration out of the box. We've included an example _Analysis Utility_ that uses a _Built-in State Management Database_ and _YARA Analysis Engine_ to show what is possible. 
 
 ### Analysis Utility
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes that have already been analyzed from the state management database, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
