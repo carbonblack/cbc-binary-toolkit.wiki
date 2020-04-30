@@ -1,26 +1,34 @@
-
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
-# How to use the out of the box functionality of the Binary Analysis Toolkit 
+# Getting Started Out of the Box 
+This section includes 
 
+**1. Components Included Out of the Box**
+* Analysis Utility
+* Built-in State Management Database
+* YARA analysis engine
+
+**2. How to use Out of the Box Functionality**
+* Editing your configuration file
+* Running the analysis utility
 ## Assumptions  
-These are the assumptions we make when using this system OOB
+These are the assumptions we make when using this system as-is:
 1. The Toolkit has been installed via pip
 
 `pip install cbc-binary-toolkit` 
 
-2. Assumption 2
+2. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
 ## Components Included Out of the Box
-The toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
+The toolkit can be run with minimal configuration out of the box. We've included an example **a. Analysis Utility** that uses a **b. Built-in State Management Database** and **c. YARA Analysis Engine** to show what is possible. 
 
 
-### Analysis Utility
+### a. Analysis Utility
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
-See the [`How to use Out of the Box Functionality`](https://github.com/carbonblack/cbc-binary-toolkit/wiki/UserGuide#how-to-use-out-of-the-box-functionality) section below for instructions.
+See the [`How to use Out of the Box Functionality`](https://github.com/carbonblack/cbc-binary-toolkit/wiki/UserGuide#how-to-use-out-of-the-box-functionality) section below for instructions on running the utility.
 
 
 #### How the Analysis Utility example steps through execution
@@ -41,20 +49,22 @@ The feed that analysis results are sent to is specified by Feed ID in your confi
 #### Data Flow for  Analysis Utility's`analyze` command
 
 ![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/BAT_Data_Flow.jpeg)
-### Built-in State Management Database
+
+### b. Built-in State Management Database
 We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
  1. `run_state`: tracks checkpoints as hashes travel through the toolkit
 
  2. `report_item`: stores Reports queued for dispatch to the Carbon Black Cloud.
 
-### Using the Built-in State Management Database
-This is how you use the persistor
+As a user, you will not interact with the state management database.
 
-### Example YARA Analysis Engine 
-These are details of the YARA engine we included
+### c. Example YARA Analysis Engine 
+The YARA analysis engine is using the `yara` Python package. The engine accepts binary metadata **Link to BinaryMetadataSchema**, which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in your configuration **Link to Editing your configuration file, or just say read on for more info**
 
-### How to use the example YARA Analysis Engine
+![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/YARAFlow.png)
+
+#### How to use the example YARA Analysis Engine
 What YARA is
 Changing the rules
 Where to find good rules
@@ -111,7 +121,7 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 | ------------ | ------------ | --- |
 | `rules_file` | Location of file containing YARA rules | path-like object |
 
-### Run the Analysis Utility
+### Running the Analysis Utility
 ```console
 user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
 ```
