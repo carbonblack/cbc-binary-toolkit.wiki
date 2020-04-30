@@ -1,8 +1,3 @@
-
-
-
-
-
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
@@ -22,7 +17,7 @@ The toolkit can be run with minimal configuration out of the box. We've included
 
 
 ### Analysis Utility
-The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes that have already been analyzed from the state management database, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
+The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
 See the [`How to use Out of the Box Functionality`](https://github.com/carbonblack/cbc-binary-toolkit/wiki/UserGuide#how-to-use-out-of-the-box-functionality) section below for instructions.
 
@@ -64,12 +59,52 @@ Changing the rules
 Where to find good rules
 
 ## How to use Out of the Box Functionality
+After installing the toolkit through pip, first edit your configuration file, and then the toolkit can be run. 
 
+### Editing your configuration file
+The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `../carbonblackcloud/binary-sdk/binary-analysis-config.yaml.example`
+
+### Configuration fields
+#### `carbonblackcloud`
+| Parameter | Definition | Format |
+| ------------ | ------------ | --- |
+| `url`          | Base URL of your Carbon Black Cloud server | https://defense-<environment\>.conferdeploy.net |
+| `api_token`    | Concatenated API Key ID and Secret Key | ABCDE12345/ABCDEFGHIJKLMNOPQRSTUVWX |
+| `org_key`     | Organization's Org Key, found in console | ABCDEFGH |
+| `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | 
+| `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | 
+
+#### `carbonblackcloud` parameter explanations
+
+`url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. 
+
+`api_token` will be a concatenation of an API Key ID and API Key Secret Key. The API key must have access to ThreatHunter Feeds and the Unified Binary Store. This can be achieved by setting the key to have `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. **[ARE ALL THREE NEEDED?]**
+
+`org_key` can be found in your Carbon Black Cloud Console, under `Settings -> API Access -> API Keys`.
+
+`ssl_verify` can be either `True` or `False`, depending on if you want to verify your connection with the Carbon Black Cloud via SSL.
+
+`expiration_seconds` is how long the links to download binaries from AWS S3 will be valid for. This may need to be adjusted depending on how quickly your analysis engine can process binaries. With the included YARA analysis engine, `3600` seconds (60 minutes) is sufficient.
+
+### `database`
+| Parameter | Definition | Format |
+| ------------ | ------------ | --- |
+| `_provider` | Class name of your chosen persistence provider. Default is the built-in `cbc_binary_toolkit.state.builtin.Persistor` | Fully-qualified class name | 
+| `location` | Pathname of the database file to be opened. Default is ":memory", where the database is stored in RAM | path-like object | 
+
+To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builtin.Persistor`  persistence provider.
+
+### `engine`
+| Parameter | Definition | Format |
+| ------------ | ------------ | --- |
+
+
+### Run the Analysis Utility
 ```console
 user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
-
-user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.json
-
+```
+Here, we tell the toolkit we want to `analyze` a `--file`, and give the path to our file containing hashes. In this case, our hashes were stored in a CSV file, but we can also use a JSON string containing hashes.
+```
 user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
 ```
 
