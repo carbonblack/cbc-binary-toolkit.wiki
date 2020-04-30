@@ -1,3 +1,4 @@
+
 # CBC Binary Toolkit User's Guide
 
 This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
@@ -94,10 +95,21 @@ The analysis utility can be supplied with the `--config` parameter or `-c` flag 
 
 To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builtin.Persistor`  persistence provider.
 
-### `engine`
+### `engine` **(Probably incorrect info for `type`)**
 | Parameter | Definition | Format |
 | ------------ | ------------ | --- |
+| `name` | Name of your analysis engine | String | 
+| `feed_id` | The Feed ID where the toolkit should send analysis results to | 21 Alphanumeric characters, retrieved from Carbon Black Cloud Feed API **Add link to Feed API and creating a feed tutorial** | 
+| `type` | Whether the analysis engine is running locally or remotely. Only `local `analysis is currently supported. | `local` or `remote (made remote up)` | 
+| `_provider` | Class name of your chosen analysis engine | Fully-qualified class name |
 
+The `engine` section of your configuration file is extensible -- you may add or remove parameters and adjust the analysis utility code accordingly. See the Developer Guide for more information on custom parameters. **Add link to Developer Guide**
+
+For example, the YARA analysis engine requires a `rules_file` parameter to tell the engine where to look for YARA rules.
+
+| Parameter for YARA | Definition | Format |
+| ------------ | ------------ | --- |
+| `rules_file` | Location of file containing YARA rules | path-like object |
 
 ### Run the Analysis Utility
 ```console
