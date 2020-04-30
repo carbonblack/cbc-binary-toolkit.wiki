@@ -1,6 +1,6 @@
 ## The BinaryMetadata schema
 
-This schema describes and represents the metadata of an item to be analyzed.  It corresponds to the data retrieved from the ThreatHunter [Retrieve Metadata](https://developer.carbonblack.com/reference/carbon-black-cloud/cb-threathunter/latest/universal-binary-store-api/#retrieve-metadata) API.  It contains the following defined elements:
+This schema describes and represents the metadata of an item to be analyzed.  It corresponds to the data retrieved from the ThreatHunter/Enterprise EDR [Retrieve Metadata](https://developer.carbonblack.com/reference/carbon-black-cloud/cb-threathunter/latest/universal-binary-store-api/#retrieve-metadata) API.  It contains the following defined elements:
 
 * `sha256:` (type: `str`) - The SHA-256 hash value of the specified item. Always 64 characters in length. 
 * `url:` (type: `str`) The URL from which the contents of the item may be downloaded.  Your analysis engine will use this URL to retrieve the actual binary data for analysis.
