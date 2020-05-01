@@ -15,4 +15,4 @@ This method is called from the main analysis loop to analyze binary data, once f
 
 **Returns:**
 
-(type: `dict`) The response from your engine's analysis of the binary data. This return value _must_ conform to the [EngineResponse schema](EngineResponseSchema).
+(type: `dict`) The response from your engine's analysis of the binary data. This return value _must_ conform to the [EngineResponse schema](EngineResponseSchema).  (It will be verified after it's returned from your engine object.)
