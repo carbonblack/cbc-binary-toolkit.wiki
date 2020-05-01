@@ -25,4 +25,4 @@ The special property name `_provider:` under the `engine:` section should contai
 
 As part of the creation process, your engine factory object will be passed a [Config object](ConfigObjectInterface), which will point to the `engine:` section of the configuration file. You can use the methods of this object to read any of the configuration properties you have defined.
 
-_**N.B.:** In this implementation, the `type:` value under the `engine:` section **must** be set to the string "local". Otherwise, the engine creation code will fail._
+_**N.B.:** In the current toolkit implementation, the `type:` value under the `engine:` section **must** be set to the string "local". Otherwise, the engine creation code will fail._
