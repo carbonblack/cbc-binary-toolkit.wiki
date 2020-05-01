@@ -15,7 +15,7 @@ These object classes should be placed somewhere that the Binary Analysis Toolkit
 
 If your analysis engine is implemented as a library accessible in-process (such as the YARA engine), your Engine object is responsible for correctly calling the library function(s) and formatting the return value in the proper fashion.
 
-If your analysis engine is implemented in some out-of-process fashion (a different process on the same host, or on a different host), your Engine object is responsible for handling the necessary interprocess communications with that analysis engine, via the appropriate communications channels.  Your configuration information should include information required to set up this communications channel (such as the remote host name).
+If your analysis engine is implemented in some out-of-process fashion (a different process on the same host, or on a different host), your Engine object is responsible for handling the necessary interprocess communications with that analysis engine, via the appropriate communications channel.  Your configuration information should include information required to set up this communications channel (such as the remote host name).
 
 ### Configuring the Analysis Engine
 
