@@ -39,6 +39,7 @@ Select the following permissions:
 | `threathunter.feeds` | `READ` and `UPDATE` | 
 | `ubs.org.sha256` | `READ` | 
 | `ubs.org.file` | `READ` |
+
 ![Creating a custom RBAC Access Level](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/customAccessLevel.gif)
 
 ### Option 2 (continued): Create an API Key with a Custom (RBAC) Access Level
