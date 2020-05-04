@@ -1,6 +1,21 @@
 # CBC Binary Toolkit User's Guide
 
-This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
+## Who is this for?
+Those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
+
+## Where do I go if I have questions?
+Review the [troubleshooting](#troubleshooting) section if something isn't working as expected.
+
+# Index
+- [Configuring CBAPI Credentials](#configuring-cbapi-credentials)
+- [Getting Started Out of the Box](#getting-started-out-of-the-box)
+- [Configuring YARA rules](#configuring-yara-rules)
+- [How to create a Feed](#how-to-create-a-feed)
+- [How to use the configuration file](#how-to-use-the-configuration-file)
+- [Troubleshooting](#troubleshooting)
+
+# Configuring CBAPI credentials 
+
 
 # Getting Started Out of the Box 
 This section includes 
@@ -19,7 +34,8 @@ These are the assumptions we make when using this system as-is:
 
 `pip install cbc-binary-toolkit` 
 
-2. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
+2. You have [configured CBAPI](#configuring-cbapi-credentials)
+3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
 ## Components Included Out of the Box
 The toolkit can be run with minimal configuration out of the box. We've included an example **a. Analysis Utility** that uses a **b. Built-in State Management Database** and **c. YARA Analysis Engine** to show what is possible. 
@@ -60,14 +76,29 @@ We've included a built-in example for managing the state of hashes you've input 
 As a user, you will not interact with the state management database.
 
 ### c. Example YARA Analysis Engine 
-The YARA analysis engine is using the `yara` Python package. The engine accepts binary metadata **Link to BinaryMetadataSchema**, which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in your configuration **Link to Editing your configuration file, or just say read on for more info**
+The YARA analysis engine is using the `yara` Python package. [YARA](https://virustotal.github.io/yara/) is a rule-based static analysis method. With string matching, you can categorize binaries and assign different severities to different categories or rules. 
 
-![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/Yara_Flow.png)
+The engine accepts binary metadata **Link to BinaryMetadataSchema**, which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in your `engine:` configuration **Link to Editing your configuration file, or just say read on for more info**
+
+![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/YARAFlow.png)
 
 #### How to use the example YARA Analysis Engine
-What YARA is
-Changing the rules
-Where to find good rules
+
+The example YARA engine is located at `cbc_binary_toolkit_examples/engine/yara_local/yara_engine.py`. It uses one rule, called `CompanyMatch`. 
+![Example CompanyMatch YARA Rule](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/exampleRule.png)
+This rule looks in a binary for the case-insensitive strings "microsoft" or "google". The rule has a low severity value of 2, because these are not signs of malicious behavior. 
+
+To use this example engine, copy the values from `cbc_binary_toolkit_examples/engine/yara_local/conf.yaml.example` to your toolkit configuration file and replace `feed_id` with a real Feed ID. For reference, the example YARA configuration is below.
+```
+engine:
+  name: Yara
+  feed_id: example-feed-id
+  type: local
+  _provider: cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory
+  rules_file: __file__/example_rule.yara
+```
+
+Many open and closed source repositories of useful YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in your `engine:` configuration to use a different rules file.
 
 ## How to use Out of the Box Functionality
 After installing the toolkit through pip, first edit your configuration file, and then the toolkit can be run. 
@@ -80,7 +111,7 @@ The analysis utility can be supplied with the `--config` parameter or `-c` flag 
 | Parameter | Definition | Format |
 | ------------ | ------------ | --- |
 | `url`          | Base URL of your Carbon Black Cloud server | https://defense-<environment\>.conferdeploy.net |
-| `api_token`    | Concatenated API Key ID and Secret Key | ABCDE12345/ABCDEFGHIJKLMNOPQRSTUVWX |
+| `api_token`    | Concatenated API Key ID and Secret Key | [API Key ID] / [API Secret Key] `ABCDE12345/ABCDEFGHIJKLMNOPQRSTUVWX` |
 | `org_key`     | Organization's Org Key, found in console | ABCDEFGH |
 | `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | 
 | `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | 
@@ -122,6 +153,8 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 | `rules_file` | Location of file containing YARA rules | path-like object |
 
 ### Running the Analysis Utility
+
+#### Analyze
 ```console
 user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
 ```
@@ -130,16 +163,28 @@ Here, we tell the toolkit we want to `analyze` a `--file`, and give the path to 
 user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
 ```
 
+#### Clear
+Clear all Reports from the persistor:
+```console
+user@machine:~$ cbc-binary-analysis clear
+```
+
+Clear Reports from the persistor completed after a specific timestamp. Timestamp must be in ISO 8601 date format (`YYYY-MM-DD HH:MM:SS.SSS`):
+```console
+user@machine:~$ cbc-binary-analysis clear --timestamp 2020-01-02 10:30:00.000
+```
+#### Restart
+Resume analysis on hashes that have already been ingested, but did not finish analysis and sending the results to the Carbon Black Cloud:
+```console
+user@machine:~$ cbc-binary-analysis restart
+```
 For all command line options, see the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal.
 
 
 ## Roughly expected performance 
 
-# Configuring CBAPI credentials 
 
 # Configuring YARA rules 
-
-# Links to repos with good rules 
 
 # How to get binaries? 
 
