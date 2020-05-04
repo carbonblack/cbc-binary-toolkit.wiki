@@ -4,6 +4,7 @@
 Those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
 ## Where do I go if I have questions?
+Review the [troubleshooting](#troubleshooting) section if something isn't working as expected.
 
 # Index
 - [Configuring CBAPI Credentials](#configuring-cbapi-credentials)
