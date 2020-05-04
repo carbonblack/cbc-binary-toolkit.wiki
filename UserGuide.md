@@ -152,7 +152,7 @@ engine:
   rules_file: __file__/example_rule.yara
 ```
 
-Many open and closed source repositories of useful YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in your `engine:` configuration to use a different rules file.
+Many open and closed source repositories of useful YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in your `engine:` configuration to use a different rules file. See [Configuring YARA Rules](#configuring-yara-rules) for detailed instructions.
 
 ## How to use Out of the Box Functionality
 After installing the toolkit through pip, first edit your configuration file, and then the toolkit can be run. 
@@ -160,21 +160,23 @@ After installing the toolkit through pip, first edit your configuration file, an
 ### Editing your configuration file
 The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `../carbonblackcloud/binary-sdk/binary-analysis-config.yaml.example`
 
+At the very least, you must modify the `carbonblackcloud` and `engine` sections to make the toolkit functional.
+
 ### Configuration fields
 #### `carbonblackcloud`
-| Parameter | Definition | Format |
-| ------------ | ------------ | --- |
-| `url`          | Base URL of your Carbon Black Cloud server | https://defense-<environment\>.conferdeploy.net |
-| `api_token`    | Concatenated API Key ID and Secret Key | [API Secret Key] / [API Key ID] `ABCDEFGHIJKLMNOPQRSTUVWX/ABCDE12345` |
-| `org_key`     | Organization's Org Key, found in console | ABCDEFGH |
-| `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | 
-| `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | 
+| Parameter | Definition | Format | Example Value |
+| ------------ | ------------ | --- | ----- |
+| `url`          | Base URL of your Carbon Black Cloud server | https://defense-<environment\>.conferdeploy.net | `https://defense-prod05.conferdeploy.net` |
+| `api_token`    | Concatenated API Secret Key and API Key ID | [API Secret Key] / [API Key ID]|`ABCDEFGHIJKLMNOPQRSTUVWX/ABCDE12345` |
+| `org_key`     | Organization's Org Key, found in console | 8 alphanumeric characters | `ABCDEFGH` |
+| `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | `True` |
+| `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | `3600` |
 
 #### `carbonblackcloud` parameter explanations
 
 `url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. 
 
-`api_token` will be a concatenation of an API Secret Key and API Key ID. The API key must have access to ThreatHunter Feeds and the Unified Binary Store. This can be achieved by setting the key to have the `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. See [Credentials in Configuration File](#credentials-in-configuration-file) for more detail. **[Are all three levels needed? Why two UBS permissions?]**
+`api_token` will be a concatenation of an API Secret Key and API Key ID. See [Credentials in Configuration File](#credentials-in-configuration-file) for more detail. 
 
 `org_key` can be found in your Carbon Black Cloud Console, under `Settings -> API Access -> API Keys`.
 
@@ -191,20 +193,20 @@ The analysis utility can be supplied with the `--config` parameter or `-c` flag 
 To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builtin.Persistor`  persistence provider.
 
 ### `engine` **(Probably incorrect info for `type`)**
-| Parameter | Definition | Format |
-| ------------ | ------------ | --- |
-| `name` | Name of your analysis engine | String | 
-| `feed_id` | The Feed ID where the toolkit should send analysis results to | 21 Alphanumeric characters, retrieved from Carbon Black Cloud Feed API **Add link to Feed API and creating a feed tutorial** | 
-| `type` | Whether the analysis engine is running locally or remotely. Only `local `analysis is currently supported. | `local` or `remote (made remote up)` | 
-| `_provider` | Class name of your chosen analysis engine | Fully-qualified class name |
+| Parameter | Definition | Format | Example Value |
+| ------------ | ------------ | --- | ---- |
+| `name` | Name of your analysis engine | String | `"YARA Analysis Engine"`
+| `feed_id` | The Feed ID where the toolkit should send analysis results to. Can be retrieved from Carbon Black Cloud Feed API **Add link to Feed API and creating a feed tutorial**  | 21 alphanumeric characters| `578FTEQBNWSHCPGIXD4R3`
+| `type` | Whether the analysis engine is running locally or remotely. Only `local `analysis is currently supported. | `local` | `local`
+| `_provider` | Class name of your chosen analysis engine | Fully-qualified class name | `cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory`
 
 The `engine` section of your configuration file is extensible -- you may add or remove parameters and adjust the analysis utility code accordingly. See the Developer Guide for more information on custom parameters. **Add link to Developer Guide**
 
 For example, the YARA analysis engine requires a `rules_file` parameter to tell the engine where to look for YARA rules.
 
-| Parameter for YARA | Definition | Format |
-| ------------ | ------------ | --- |
-| `rules_file` | Location of file containing YARA rules | path-like object |
+| Parameter for YARA | Definition | Format | Example Value | 
+| ------------ | ------------ | --- | ---- |
+| `rules_file` | Location of file containing YARA rules | path-like object | `__file__/example_rule.yara` |
 
 ### Running the Analysis Utility
 
