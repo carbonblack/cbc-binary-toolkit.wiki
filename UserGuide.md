@@ -137,7 +137,9 @@ The engine accepts binary metadata **Link to BinaryMetadataSchema**, which conta
 #### How to use the example YARA Analysis Engine
 
 The example YARA engine is located at `cbc_binary_toolkit_examples/engine/yara_local/yara_engine.py`. It uses one rule, called `CompanyMatch`. 
+
 ![Example CompanyMatch YARA Rule](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/exampleRule.png)
+
 This rule looks in a binary for the case-insensitive strings "microsoft" or "google". The rule has a low severity value of 2, because these are not signs of malicious behavior. 
 
 To use this example engine, copy the values from `cbc_binary_toolkit_examples/engine/yara_local/conf.yaml.example` to your toolkit configuration file and replace `feed_id` with a real Feed ID. For reference, the example YARA configuration is below.
