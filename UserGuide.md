@@ -1,6 +1,7 @@
 # CBC Binary Toolkit User's Guide
 
-This guide is for those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
+## Who is this User's Guide for?
+Those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
 # Index
 - [Configuring CBAPI Credentials](#configuring-cbapi-credentials)
