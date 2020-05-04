@@ -62,7 +62,7 @@ As a user, you will not interact with the state management database.
 ### c. Example YARA Analysis Engine 
 The YARA analysis engine is using the `yara` Python package. The engine accepts binary metadata **Link to BinaryMetadataSchema**, which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in your configuration **Link to Editing your configuration file, or just say read on for more info**
 
-![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/Yara_Flow.png)
+![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/YARAFlow.png)
 
 #### How to use the example YARA Analysis Engine
 What YARA is
