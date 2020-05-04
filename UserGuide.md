@@ -1,31 +1,83 @@
+
 # CBC Binary Toolkit User's Guide
 
 ## Who is this for?
 Those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
 ## Where do I go if I have questions?
-Review the [troubleshooting](#troubleshooting) section if something isn't working as expected.
+Review the [troubleshooting](#troubleshooting) section if something isn't working as expected. If you want to modify the toolkit, see the Developer Guide **Add link to Dev Guide**
 
 # Index
-- [Configuring CBAPI Credentials](#configuring-cbapi-credentials)
+- [Configuring API Access](#configuring-api-access)
 - [Getting Started Out of the Box](#getting-started-out-of-the-box)
 - [Configuring YARA rules](#configuring-yara-rules)
 - [How to create a Feed](#how-to-create-a-feed)
-- [How to use the configuration file](#how-to-use-the-configuration-file)
 - [Troubleshooting](#troubleshooting)
 
-# Configuring CBAPI credentials 
+# Configuring API Access 
+This section includes
+**1. [How to create an API Key](#api-key)**
+**2. [Adding your API Key to your configuration file](#credentials-in-configuration-file)**
 
+If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](#getting-started-out-of-the-box)
+## API Key
+The toolkit uses CBAPI to communicate with the Carbon Black Cloud. CBAPI requires an API Key. This toolkit communicates with the Universal Binary Store (UBS) and ThreatHunter Feeds. Therefore, your API Key must have access to UBS and Feeds.
 
+This can be achieved by creating a key with `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. 
+
+### Option 1: Create an API Key with `API` Access Level
+Use the preset `API` Access Level Type to create a new API Key.
+#### `Settings -> API Access -> API Keys Tab -> + Add API Key -> Access Level Type Dropdown [API]`
+![Creating an API Key in the console](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/createAPIKey.gif)
+
+### Option 2: Create a Custom (RBAC) Access Level
+Create a Custom Access Level.
+#### `Settings -> API Access -> Access Levels Tab -> + Add Access Level`
+Select the following permissions:
+| Dot Notation Name for Permission | Access Levels | 
+| ------------ | ----------- |
+| `threathunter.feeds` | `READ` and `UPDATE` | 
+| `ubs.org.sha256` | `READ` | 
+| `ubs.org.file` | `READ` |
+![Creating a custom RBAC Access Level](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/customAccessLevel.gif)
+
+### Option 2 (continued): Create an API Key with a Custom (RBAC) Access Level
+Use the Custom (RBAC) Access Level created above to make a new API Key.
+#### `Settings -> API Access -> API Keys Tab -> + Add API Key -> Access Level Type Dropdown  [Custom] -> Custom access level dropdown [level with Feeds and UBS permissions]`
+![Creating a custom RBAC Access Level](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/customKey.gif)
+
+Once an API Key with the required permissions has been created, it can be used in the toolkit.
+## Credentials in Configuration File
+After creating an API Key with UBS and Feeds access, you must put the key in your configuration file. The toolkit expects an `api_token`, which is a concatenation of an API Key's Secret Key and Key ID. The values below can be found in your Carbon Black Cloud console, and are unique to your organization and API Key.
+| Name | Example Value |
+| ----- | ----- |
+| Org Key| `P1Q2R3S4` |
+| API Secret Key | ABCDEFGH |
+| API Key ID | 1234 |
+| `api_token` | `ABCDEFGH/1234` |
+
+In this example, the `carbonblackcloud` section of the toolkit configuration file would look similar to this:
+
+```
+carbonblackcloud:
+  url: https://defense-prod05.conferdeploy.net
+  api_token: ABCDEFGH/1234
+  org_key: P1Q2R3S4
+  ssl_verify: True
+  expiration_seconds: 3600
+```
+The toolkit configuration file is [covered in detail further down in the guide.](#editing-your-configuration-file)
+### Additional Authentication Information
+For more information on API Keys, Access Level Types, and RBAC Permissions, visit the [Developer Network Authentication Guide.](https://developer.carbonblack.com/reference/carbon-black-cloud/authentication)
 # Getting Started Out of the Box 
 This section includes 
 
-**1. Components Included Out of the Box**
+**1. [Components Included Out of the Box](#components-included-out-of-the-box)**
 * Analysis Utility
 * Built-in State Management Database
 * YARA analysis engine
 
-**2. How to use Out of the Box Functionality**
+**2. [How to use Out of the Box Functionality](#how-to-use-out-of-the-box-functionality)**
 * Editing your configuration file
 * Running the analysis utility
 ## Assumptions  
@@ -111,7 +163,7 @@ The analysis utility can be supplied with the `--config` parameter or `-c` flag 
 | Parameter | Definition | Format |
 | ------------ | ------------ | --- |
 | `url`          | Base URL of your Carbon Black Cloud server | https://defense-<environment\>.conferdeploy.net |
-| `api_token`    | Concatenated API Key ID and Secret Key | [API Key ID] / [API Secret Key] `ABCDE12345/ABCDEFGHIJKLMNOPQRSTUVWX` |
+| `api_token`    | Concatenated API Key ID and Secret Key | [API Secret Key] / [API Key ID] `ABCDEFGHIJKLMNOPQRSTUVWX/ABCDE12345` |
 | `org_key`     | Organization's Org Key, found in console | ABCDEFGH |
 | `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | 
 | `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | 
@@ -120,7 +172,7 @@ The analysis utility can be supplied with the `--config` parameter or `-c` flag 
 
 `url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. 
 
-`api_token` will be a concatenation of an API Key ID and API Key Secret Key. The API key must have access to ThreatHunter Feeds and the Unified Binary Store. This can be achieved by setting the key to have `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. **[ARE ALL THREE NEEDED?]**
+`api_token` will be a concatenation of an API Secret Key and API Key ID. The API key must have access to ThreatHunter Feeds and the Unified Binary Store. This can be achieved by setting the key to have the `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. See [Credentials in Configuration File](#credentials-in-configuration-file) for more detail. **[Are all three levels needed? Why two UBS permissions?]**
 
 `org_key` can be found in your Carbon Black Cloud Console, under `Settings -> API Access -> API Keys`.
 
@@ -186,10 +238,6 @@ For all command line options, see the [`Running Binary Analysis tool`](https://g
 
 # Configuring YARA rules 
 
-# How to get binaries? 
+# How to Create a Feed
 
-# How to create feeds 
-
-# How to use configuration file 
-
-# Where to go for more detailed info 
+# Troubleshooting
