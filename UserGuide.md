@@ -1,4 +1,3 @@
-
 # CBC Binary Toolkit User's Guide
 
 ## Who is this for?
@@ -21,7 +20,7 @@ This section includes
 
 If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](#getting-started-out-of-the-box)
 ## API Key
-The toolkit uses CBAPI to communicate with the Carbon Black Cloud. CBAPI requires an API Key. This toolkit communicates with the Universal Binary Store (UBS) and ThreatHunter Feeds. Therefore, your API Key must have access to UBS and Feeds.
+The toolkit uses CBAPI to communicate with the Carbon Black Cloud. CBAPI requires an API Key. This toolkit communicates with the Unified Binary Store (UBS) and ThreatHunter Feeds. Therefore, your API Key must have access to UBS and Feeds.
 
 This can be achieved by creating a key with `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. 
 
@@ -87,7 +86,7 @@ These are the assumptions we make when using this system as-is:
 
 `pip install cbc-binary-toolkit` 
 
-2. You have [configured CBAPI](#configuring-cbapi-credentials)
+2. You have [configured CBAPI](#configuring-api-access)
 3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
 ## Components Included Out of the Box
@@ -133,7 +132,7 @@ The YARA analysis engine is using the `yara` Python package. [YARA](https://viru
 
 The engine accepts binary metadata **Link to BinaryMetadataSchema**, which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in your `engine:` configuration **Link to Editing your configuration file, or just say read on for more info**
 
-![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/YARAFlow.png)
+![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/Yara_Flow.png)
 
 #### How to use the example YARA Analysis Engine
 
