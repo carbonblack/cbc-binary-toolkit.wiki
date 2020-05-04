@@ -11,6 +11,8 @@ You will have to implement two object classes in Python:
 
 These object classes should be placed somewhere that the Binary Analysis Toolkit code can find them, for example, on the `PYTHONPATH`.
 
+[**TK:** Link to existing Persistor code on "master" branch.]
+
 ### Configuring the Persistor
 
 All configuration information for your persistor should be located in the `database:` section of the configuration file. Your persistor may make free use of any property name under this section, except for any property names beginning with an underscore character.
