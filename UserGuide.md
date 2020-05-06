@@ -6,7 +6,7 @@ Those who want to get up and running with the built-in functionality provided wi
 ## Where do I go if I have questions?
 Review the [troubleshooting](#troubleshooting) section if something isn't working as expected. If you want to modify the toolkit, see the Developer Guide **Add link to Dev Guide**
 
-# Index
+## Index
 - [Configuring API Access](#configuring-api-access)
 - [Getting Started Out of the Box](#getting-started-out-of-the-box)
 - [Configuring YARA rules](#configuring-yara-rules)
@@ -15,6 +15,7 @@ Review the [troubleshooting](#troubleshooting) section if something isn't workin
 
 # Configuring API Access 
 This section includes
+
 **1. [How to create an API Key](#api-key)**
 **2. [Adding your API Key to your configuration file](#credentials-in-configuration-file)**
 
@@ -80,7 +81,7 @@ This section includes
 **2. [How to use Out of the Box Functionality](#how-to-use-out-of-the-box-functionality)**
 * Editing your configuration file
 * Running the analysis utility
-## Assumptions  
+### Assumptions  
 These are the assumptions we make when using this system as-is:
 1. The Toolkit has been installed via pip
 
@@ -90,10 +91,10 @@ These are the assumptions we make when using this system as-is:
 3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
 ## Components Included Out of the Box
-The toolkit can be run with minimal configuration out of the box. We've included an example **a. Analysis Utility** that uses a **b. Built-in State Management Database** and **c. YARA Analysis Engine** to show what is possible. 
+The toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
 
 
-### a. Analysis Utility
+### Analysis Utility
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
 See the [`How to use Out of the Box Functionality`](https://github.com/carbonblack/cbc-binary-toolkit/wiki/UserGuide#how-to-use-out-of-the-box-functionality) section below for instructions on running the utility.
@@ -118,7 +119,7 @@ The feed that analysis results are sent to is specified by Feed ID in your confi
 
 ![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/BAT_Data_Flow.jpeg)
 
-### b. Built-in State Management Database
+### Built-in State Management Database
 We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
  1. `run_state`: tracks checkpoints as hashes travel through the toolkit
@@ -127,10 +128,10 @@ We've included a built-in example for managing the state of hashes you've input 
 
 As a user, you will not interact with the state management database.
 
-### c. Example YARA Analysis Engine 
+### Example YARA Analysis Engine 
 The YARA analysis engine is using the `yara` Python package. [YARA](https://virustotal.github.io/yara/) is a rule-based static analysis method. With string matching, you can categorize binaries and assign different severities to different categories or rules. 
 
-The engine accepts binary metadata **Link to BinaryMetadataSchema**, which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in your `engine:` configuration **Link to Editing your configuration file, or just say read on for more info**
+The engine accepts [binary metadata](https://github.com/carbonblack/cbc-binary-toolkit/wiki/BinaryMetadataSchema), which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in the `engine:` section of your configuration file.
 
 ![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/Yara_Flow.png)
 
@@ -138,7 +139,19 @@ The engine accepts binary metadata **Link to BinaryMetadataSchema**, which conta
 
 The example YARA engine is located at `cbc_binary_toolkit_examples/engine/yara_local/yara_engine.py`. It uses one rule, called `CompanyMatch`. 
 
-![Example CompanyMatch YARA Rule](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/exampleRule.png)
+```json
+rule CompanyMatch
+{
+	meta:
+		sev = 2
+	strings:
+		$microsoft = "microsoft" nocase
+		$google = "google" nocase
+
+	condition:
+		$microsoft or $google
+}
+```
 
 This rule looks in a binary for the case-insensitive strings "microsoft" or "google". The rule has a low severity value of 2, because these are not signs of malicious behavior. 
 
@@ -152,20 +165,20 @@ engine:
   rules_file: __file__/example_rule.yara
 ```
 
-Many open and closed source repositories of useful YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in your `engine:` configuration to use a different rules file. See [Configuring YARA Rules](#configuring-yara-rules) for detailed instructions.
+Many open and closed source repositories of YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in the `engine:` section of your configuration file to use a different rules file. See [Configuring YARA Rules](#configuring-yara-rules) for detailed instructions.
 
 ## How to use Out of the Box Functionality
-After installing the toolkit through pip, first edit your configuration file, and then the toolkit can be run. 
+After installing the toolkit through pip, you must edit your configuration file. 
 
 ### Editing your configuration file
-The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `../carbonblackcloud/binary-sdk/binary-analysis-config.yaml.example`
+The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`
 
 At the very least, you must modify the `carbonblackcloud` and `engine` sections to make the toolkit functional.
 
 ### Configuration fields
 #### `carbonblackcloud`
 | Parameter | Definition | Format | Example Value |
-| ------------ | ------------ | --- | ----- |
+| ------------ | ------------------- | --- | ----- |
 | `url`          | Base URL of your Carbon Black Cloud server | https://defense-<environment\>.conferdeploy.net | `https://defense-prod05.conferdeploy.net` |
 | `api_token`    | Concatenated API Secret Key and API Key ID | [API Secret Key] / [API Key ID]|`ABCDEFGHIJKLMNOPQRSTUVWX/ABCDE12345` |
 | `org_key`     | Organization's Org Key, found in console | 8 alphanumeric characters | `ABCDEFGH` |
@@ -182,7 +195,7 @@ At the very least, you must modify the `carbonblackcloud` and `engine` sections 
 
 `ssl_verify` can be either `True` or `False`, depending on if you want to verify your connection with the Carbon Black Cloud via SSL.
 
-`expiration_seconds` is how long the links to download binaries from AWS S3 will be valid for. This may need to be adjusted depending on how quickly your analysis engine can process binaries. With the included YARA analysis engine, `3600` seconds (60 minutes) is sufficient.
+`expiration_seconds` is how long the links to download binaries from AWS S3 will be valid for. This may need to be adjusted depending on how quickly your analysis engine can process binaries. With the included YARA analysis engine, `3600` seconds (60 minutes) is more than sufficient.
 
 ### `database`
 | Parameter | Definition | Format |
@@ -192,15 +205,15 @@ At the very least, you must modify the `carbonblackcloud` and `engine` sections 
 
 To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builtin.Persistor`  persistence provider.
 
-### `engine` **(Probably incorrect info for `type`)**
+### `engine` 
 | Parameter | Definition | Format | Example Value |
-| ------------ | ------------ | --- | ---- |
+| ------------ | -------------------- | --- | ---- |
 | `name` | Name of your analysis engine | String | `"YARA Analysis Engine"`
 | `feed_id` | The Feed ID where the toolkit should send analysis results to. Can be retrieved from Carbon Black Cloud Feed API **Add link to Feed API and creating a feed tutorial**  | 21 alphanumeric characters| `578FTEQBNWSHCPGIXD4R3`
 | `type` | Whether the analysis engine is running locally or remotely. Only `local `analysis is currently supported. | `local` | `local`
 | `_provider` | Class name of your chosen analysis engine | Fully-qualified class name | `cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory`
 
-The `engine` section of your configuration file is extensible -- you may add or remove parameters and adjust the analysis utility code accordingly. See the Developer Guide for more information on custom parameters. **Add link to Developer Guide**
+The `engine` section of your configuration file is extensible -- you may add or remove parameters and adjust the analysis utility code accordingly. See the [Developer Guide](https://github.com/carbonblack/cbc-binary-toolkit/wiki/DeveloperGuide) for more information.
 
 For example, the YARA analysis engine requires a `rules_file` parameter to tell the engine where to look for YARA rules.
 
@@ -239,9 +252,118 @@ For all command line options, see the [`Running Binary Analysis tool`](https://g
 
 ## Roughly expected performance 
 
+**Insufficient info to write anything atm**
 
 # Configuring YARA rules 
+To use custom YARA rules, use the example rules file or create your own.
 
+### Using the Example Rules File
+The file is located at `src/cbc_binary_toolkit_examples/engine/yara_local/example_rule.yara`. 
+
+Rules should be listed consecutively, and need to have a meta section with a `sev` property between 1 and 10.
+```python
+rule MyFirstRule
+{
+	meta:
+		sev = 7
+	strings:
+		$string1 = "malware"
+		$string2 = "bad_app"
+		$string3 = "malicious"
+	condition:
+		any of them
+}
+
+rule MySecondRule
+{
+	meta:
+		sev = 3
+	strings:
+		$string1 = "rm -rf /"
+		$string2 = "malicious"
+		$string3 = { 48 45 4C 4C 4F 0A  }
+	condition:
+		all of them
+}	
+```
+See [Writing YARA Rules](https://yara.readthedocs.io/en/v3.4.0/writingrules.html) for more information.
+
+### Making your own file
+You can use your own file instead of the example file.
+
+If your file is located in the same directory as `yara_engine.py`, append `__file__` to the name of your file in the `engine` section of your configuration file.
+
+```
+engine:
+  name: Yara
+  feed_id: Seql2oSTkO8rZrTbBkxnQ
+  type: local
+  _provider: cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory
+  rules_file: __file__/my_new_rule_file.yara
+```
+Otherwise, if your rules file is not located in the same directory as `yara_engine.py`, put the full path name to the file in your configuration file.
+
+```
+engine:
+  name: Yara
+  feed_id: Seql2oSTkO8rZrTbBkxnQ
+  type: local
+  _provider: cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory
+  rules_file: /Users/Developer/rules_file.yara
+```
 # How to Create a Feed
+
+## With CBAPI Example Script
+CBAPI-Python includes an example to create a feed through the command line.
+
+```console
+user@machine:~$ python cbapi-python/examples/threathunter/create_feed.py --name="Binary Analysis Feed" --owner="Developer Relations" --url="https://www.carbonblack.com/" --summary="Binary Analysis YARA Results" --category="Analysis"
+
+> Feed object, bound to https://defense-<environment>.conferdeploy.net.
+-------------------------------------------------------------------------------
+
+                  access: private
+                category: Analysis
+                      id: jVxpUZ32SGKidfTNNDFuVr
+                    name: Binary Analysis Feed
+                   owner: ABCDEFGH
+            provider_url: https://www.carbonblack.com/
+            source_label: None
+                 summary: Binary Analysis YARA Results
+```
+
+The `id` is listed as output of the example script. Copy this value into `feed_id` in your configuration file.
+## With API Requests
+
+[Postman](https://www.postman.com/) is a useful tool for sending API requests through a GUI. You can import this [ThreatHunter Feed Operations Collection](https://www.getpostman.com/collections/1c10645bc25d378af243) via url. 
+
+![Importing a Collection into Postman](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/postman.gif)
+
+In Postman, use the "Create new private feed" request to make a new feed. Be sure to update the `X-Auth-Token` header to use your API token, and the Body of the request with details you want.
+
+
+
+## With cURL
+```console
+user@machine:~$ curl --location --request POST 'https://defense-<environment>.conferdeploy.net/threathunter/feedmgr/v2/orgs/MYORGID/feeds' \
+--header 'X-Auth-Token: MYAPISECRETKEY/MYAPIKEYID' \
+--header 'Content-type: application/json' \
+--header 'Content-Type: text/plain' \
+--data-raw '{"feedinfo": {"name": "Binary Analysis Feed", "owner": "Developer Relations", "provider_url": "https://www.carbonblack.com", "summary": "Binary Analysis YARA Results", "category": "Analysis"},
+ "reports": []}
+'
+
+> Feed object, bound to https://defense-<environment>.conferdeploy.net.
+-------------------------------------------------------------------------------
+
+                  access: private
+                category: Analysis
+                      id: jVxpUZ32SGKidfTNNDFuVr
+                    name: Binary Analysis Feed
+                   owner: ABCDEFGH
+            provider_url: https://www.carbonblack.com/
+            source_label: None
+                 summary: Binary Analysis YARA Results
+```
 
 # Troubleshooting
