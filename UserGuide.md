@@ -261,7 +261,7 @@ To use custom YARA rules, use the example rules file or create your own.
 The file is located at `src/cbc_binary_toolkit_examples/engine/yara_local/example_rule.yara`. 
 
 Rules should be listed consecutively, and need to have a meta section with a `sev` property between 1 and 10.
-```python
+```
 rule MyFirstRule
 {
 	meta:
