@@ -17,6 +17,7 @@ Review the [troubleshooting](#troubleshooting) section if something isn't workin
 This section includes
 
 **1. [How to create an API Key](#api-key)**
+
 **2. [Adding your API Key to your configuration file](#credentials-in-configuration-file)**
 
 If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](#getting-started-out-of-the-box)
