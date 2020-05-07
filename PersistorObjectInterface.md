@@ -8,6 +8,16 @@ All methods should handle exceptions that can be anticipated, and return the spe
 
 Your implementation can inherit from the class `cbc_binary_toolkit.state.manager.BasePersistor`, to ensure that the protocol is properly implemented.
 
+### force_close method
+
+`def force_close(self):`
+
+This method is at present _only_ called from test code.  It should cause the persistor to close and release all external resources (such as a database connection).  It may be omitted when implementing a new persistor; the default implementation in `cbc_binary_toolkit.state.manager.BasePersistor` does nothing.
+
+**Parameters:** None.
+
+**Returns:** Nothing.
+
 ### set_checkpoint method
 
 `def set_checkpoint(self, binary_hash, engine_name, checkpoint_name, checkpoint_time=None):`
