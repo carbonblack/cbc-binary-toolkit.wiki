@@ -209,7 +209,7 @@ To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builti
 | Parameter | Definition | Format | Example Value |
 | ------------ | -------------------- | --- | ---- |
 | `name` | Name of your analysis engine | String | `"YARA Analysis Engine"`
-| `feed_id` | The Feed ID where the toolkit should send analysis results to. Can be retrieved from Carbon Black Cloud Feed API **Add link to Feed API and creating a feed tutorial**  | 21 alphanumeric characters| `578FTEQBNWSHCPGIXD4R3`
+| `feed_id` | The [Feed ID](#how-to-create-a-feed) where the toolkit should send analysis results to. Can be retrieved from [Carbon Black Cloud Feed API](https://developer.carbonblack.com/reference/carbon-black-cloud/cb-threathunter/latest/feed-api/) | 21 alphanumeric characters| `578FTEQBNWSHCPGIXD4R3`
 | `type` | Whether the analysis engine is running locally or remotely. Only `local `analysis is currently supported. | `local` | `local`
 | `_provider` | Class name of your chosen analysis engine | Fully-qualified class name | `cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory`
 
