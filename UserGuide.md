@@ -4,7 +4,7 @@
 Those who want to get up and running with the built-in functionality provided with the toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
 ## Where do I go if I have questions?
-Review the [troubleshooting](#troubleshooting) section if something isn't working as expected. If you want to modify the toolkit, see the [Developer Guide](https://github.com/carbonblack/cbc-binary-toolkit/wiki/DeveloperGuide). 
+Review the [troubleshooting](#troubleshooting) section if something isn't working as expected. If you want to modify the toolkit, see the Developer Guide **Add link to Dev Guide**
 
 ## Index
 - [Configuring API Access](#configuring-api-access)
@@ -367,3 +367,32 @@ user@machine:~$ curl --location --request POST 'https://defense-<environment>.co
 ```
 
 # Troubleshooting
+
+## Received error code 403 from API: 
+If you receive an API response similar to:
+
+```{"error_code": "FORBIDDEN", "message": "Connector ID A1B2C3D4E5 does not have permission ubs.org.file and action READ on org key ABCDEFGH"}```
+
+Ensure your API Key has the [required permissions](#api-key).
+
+## yara_engine: Attempted to init engine with non matching engine config
+
+Ensure your engine `name` is `Yara` in your configuration file.
+
+```
+engine:
+	name: Yara
+	feed_id: example-feed-id
+	type: local
+    _provider: cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory
+  ```
+
+## Exiting as default example config file could not be found and no alternative was specified
+
+Make sure the default `binary-analysis-config.yaml.example` configuration file is in the `config` folder.
+
+## Error downloading hashes from Unified Binary Store: Received a network connection error...
+
+Check your internet connection and retry.
+
+
