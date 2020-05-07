@@ -315,7 +315,7 @@ engine:
 # How to Create a Feed
 
 ## With CBAPI Example Script
-CBAPI-Python includes an example to create a feed through the command line.
+CBAPI-Python includes an [example to create a feed](https://github.com/carbonblack/cbapi-python/blob/master/examples/threathunter/create_feed.py) through the command line.
 
 ```console
 user@machine:~$ python cbapi-python/examples/threathunter/create_feed.py --name="Binary Analysis Feed" --owner="Developer Relations" --url="https://www.carbonblack.com/" --summary="Binary Analysis YARA Results" --category="Analysis"
