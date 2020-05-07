@@ -140,7 +140,7 @@ The engine accepts [binary metadata](https://github.com/carbonblack/cbc-binary-t
 
 The example YARA engine is located at `cbc_binary_toolkit_examples/engine/yara_local/yara_engine.py`. It uses one rule, called `CompanyMatch`. 
 
-```json
+```
 rule CompanyMatch
 {
 	meta:
