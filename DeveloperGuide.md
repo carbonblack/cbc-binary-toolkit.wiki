@@ -4,3 +4,7 @@ This guide is for those who wish to extend the Binary Toolkit by changing the co
 
 * [Replacing the Analysis Engine](ReplacingTheAnalysisEngine) - Changing how the Toolkit analyzes binary files.
 * [Replacing the Persistence System](ReplacingThePersistenceSystem) - Changing how the Toolkit keeps track of analyzed files and analysis data in reports.
+
+### Additional Information
+
+* [Architectural Overview](ArchitecturalOverview) - A look at the components in the Binary Analysis Toolkit and how they work.
