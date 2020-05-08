@@ -31,7 +31,7 @@ Implementations may choose to store a complete history of checkpoints, or they m
 * `binary_hash` (type: `str`) - The hash value of the item being analyzed.
 * `engine_name` (type: `str`) - The name of the analysis engine being run on the particular item.
 * `checkpoint_name` (type: `str`) - The name of the associated checkpoint that has been reached.  The special checkpoint name of "DONE" is used to indicate that an item has completed analysis.
-* `checkpoint_time` (type: `str', optional) - The date and time value to be saved as "when" the specified checkpoint was reached.  This parameter is not normally used, except in test code.  If it is specified, it should be a string value representing a date and time in ISO 8601 format.  If it is not specified (if it is `None`), the current date and time should be used.
+* `checkpoint_time` (type: `str`, optional) - The date and time value to be saved as "when" the specified checkpoint was reached.  This parameter is not normally used, except in test code.  If it is specified, it should be a string value representing a date and time in ISO 8601 format.  This value is assumed to be in the _local_ timezone.  If it is not specified (if it is `None`), the current date and time should be used.
 
 **Returns:** Nothing.
 
@@ -75,7 +75,7 @@ This method is called by the toolkit when asked to clear the database.  It erase
 
 **Parameters:**
 
-* `timestamp` (type: `str`) - The timestamp acting as the base time for this operation, specified in ISO 8601 format.  All item hash/engine name/checkpoint records with timestamps previous to this one shall be erased from the data store by this method.
+* `timestamp` (type: `str`) - The timestamp acting as the base time for this operation, specified in ISO 8601 format.  This value is assumed to be in the _local_ timezone.  All item hash/engine name/checkpoint records with timestamps previous to this one shall be erased from the data store by this method.
 
 **Returns:** Nothing.
 
