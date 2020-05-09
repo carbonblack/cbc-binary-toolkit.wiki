@@ -5,7 +5,7 @@ This section includes
 
 **2. [Adding your API Key to your configuration file](#credentials-in-configuration-file)**
 
-If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](#getting-started-out-of-the-box)
+If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](./getting-started-out-of-the-box)
 ## Creating an API Key
 The toolkit uses CBAPI to communicate with the Carbon Black Cloud. CBAPI requires an API Key. This toolkit communicates with the Unified Binary Store (UBS) and ThreatHunter Feeds. Therefore, your API Key must have access to UBS and Feeds.
 
@@ -53,6 +53,6 @@ carbonblackcloud:
   ssl_verify: True
   expiration_seconds: 3600
 ```
-The toolkit configuration file is [covered in detail in Getting Started.](./Getting-Started/#editing-your-configuration-file)
+The toolkit configuration file is [covered in detail in Getting Started.](./Getting-Started-Out-of-the-Box/#editing-your-configuration-file)
 ### Additional Authentication Information
 For more information on API Keys, Access Level Types, and RBAC Permissions, visit the [Developer Network Authentication Guide.](https://developer.carbonblack.com/reference/carbon-black-cloud/authentication)
