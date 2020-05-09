@@ -7,13 +7,13 @@ This section includes
 **3. [Components Included Out of the Box](#components-included-out-of-the-box)**
 
 #### Assumptions  
- 1. The Toolkit has been installed via pip
+1. The Toolkit has been installed via pip
 
 `pip install cbc-binary-toolkit` 
 
- 2. You have [configured CBAPI](./API-Access)
+2. You have [configured CBAPI](./API-Access)
 
- 3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
+3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
 # Editing your configuration file
 The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`
