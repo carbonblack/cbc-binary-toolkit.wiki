@@ -4,8 +4,8 @@ This Wiki includes a User Guide and a Developer Guide. The guides include instru
 
 ### Get Up and Running Quickly
 [User Guide](User-Guide)
-* For those looking to use the Toolkit to analyze binaries captured by Carbon Black Cloud.
+For those looking to use the Toolkit to analyze binaries captured by Carbon Black Cloud.
 
 ### Modify the Toolkit
 [Developer Guide](DeveloperGuide)
-* For those looking to extend the code of the Toolkit.
+For those looking to extend the code of the Toolkit.
