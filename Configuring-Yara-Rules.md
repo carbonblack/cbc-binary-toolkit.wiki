@@ -1,4 +1,3 @@
-# Configuring YARA rules 
 To use custom YARA rules, use the example rules file or create your own.
 
 ### Using the Example Rules File
