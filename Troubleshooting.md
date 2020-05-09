@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## Received error code 403 from API: 
 If you receive an API response similar to:
 
