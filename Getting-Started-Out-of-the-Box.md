@@ -93,7 +93,7 @@ user@machine:~$ cbc-binary-analysis clear
 
 Clear Reports from the persistor completed before a specific timestamp. Timestamp must be in ISO 8601 date format (`YYYY-MM-DD HH:MM:SS.SSS`):
 ```console
-user@machine:~$ cbc-binary-analysis clear --timestamp 2020-01-02 10:30:00.000
+user@machine:~$ cbc-binary-analysis clear --timestamp '2020-01-02 10:30:00.000'
 ```
 
 A confirmation prompt will ask to confirm the clearing of reports. To skip this prompt, use the `--force` flag:
