@@ -1,5 +1,5 @@
   * [Home](./Home)
-  * [BinaryMetadataSchema](./BinaryMetadataSchema)
+    * [BinaryMetadataSchema](./BinaryMetadataSchema)
   * [ConfigObjectInterface](./ConfigObjectInterface)
   * [DeveloperGuide](./DeveloperGuide)
   * [EngineFactoryObjectInterface](./EngineFactoryObjectInterface)
