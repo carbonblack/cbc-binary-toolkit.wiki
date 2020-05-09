@@ -1,3 +1,9 @@
+This section includes creating a Feed with:
+
+1. [CBAPI Example Script](#with-cbapi-example-script)
+2. [API Requests in Postman](#with-api-requests)
+3. [cURL](#with-curl)
+ 
 ## With CBAPI Example Script
 CBAPI-Python includes an [example to create a feed](https://github.com/carbonblack/cbapi-python/blob/master/examples/threathunter/create_feed.py) through the command line.
 
