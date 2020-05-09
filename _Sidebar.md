@@ -10,13 +10,13 @@
     * [Creating a Feed](./Creating-A-Feed)
     * [Troubleshooting](./Troubleshooting)
   * [Developer Guide](./DeveloperGuide)
-  * [Replacing The Analysis Engine](./ReplacingTheAnalysisEngine)
-  * [Replacing The Persistence System](./ReplacingThePersistenceSystem)
-    * [Schemas]
+    * [Replacing The Analysis Engine](./ReplacingTheAnalysisEngine)
+    * [Replacing The Persistence System](./ReplacingThePersistenceSystem)
+    * Schemas
       * [BinaryMetadataSchema](./BinaryMetadataSchema)
       * [EngineResponseSchema](./EngineResponseSchema)
       * [IOCSchema](./IOCSchema)
-    * [Interfaces]
+    * Interfaces
       * [ConfigObjectInterface](./ConfigObjectInterface)
       * [EngineFactoryObjectInterface](./EngineFactoryObjectInterface)
       * [EngineObjectInterface](./EngineObjectInterface)
