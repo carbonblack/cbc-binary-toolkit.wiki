@@ -1,8 +1,8 @@
 This section includes 
 
-**1. [Editing Configuration File](#editing-your-configuration-file)
+**1. [Editing Configuration File](#editing-your-configuration-file)**
 
-**2. [Running the Analysis Utility](#running-the-analysis-utility)
+**2. [Running the Analysis Utility](#running-the-analysis-utility)**
 
 **3. [Components Included Out of the Box]((#components-included-out-of-the-box)**
 
