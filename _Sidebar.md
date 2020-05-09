@@ -1,4 +1,4 @@
-  # Binary Analysis Utility
+  # CBC Binary Toolkit
   * [Home](./Home)
   * [User Guide](./User-Guide)
     * [API Access](./API-Access)
