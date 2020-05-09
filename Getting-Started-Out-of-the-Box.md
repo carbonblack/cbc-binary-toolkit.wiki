@@ -117,9 +117,6 @@ The toolkit can be run with minimal configuration out of the box. We've included
 ## Analysis Utility
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
-See the [`How to use Out of the Box Functionality`](https://github.com/carbonblack/cbc-binary-toolkit/wiki/UserGuide#how-to-use-out-of-the-box-functionality) section below for instructions on running the utility.
-
-
 ### How the Analysis Utility example steps through execution
 The example analysis utility
 1. Loads your configuration file (put link to configuring the file)
@@ -135,7 +132,7 @@ If you choose to `analyze` hashes, the toolkit then
 
 The feed that analysis results are sent to is specified by Feed ID in your configuration file.
 
-### Data Flow for  Analysis Utility's`analyze` command
+### Data Flow for  Analysis Utility's `analyze` command
 
 ![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/BAT_Data_Flow.jpeg)
 
