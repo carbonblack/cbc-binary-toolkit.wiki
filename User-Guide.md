@@ -8,9 +8,9 @@ Review the [troubleshooting](./Troubleshooting) section if something isn't worki
 Generally,
 
 1. [Configure API Access](./API-Access)
-2. Edit your configuration file
+2. [Edit your configuration file](./Getting-Started-Out-of-the-Box#editing-your-configuration-file)
 3. [Modify YARA rules](./Configuring-Yara-Rules) (optional)
-4. Run the analysis utility
+4. [Run the analysis utility](./Getting-Started-Out-of-the-Box#running-the-analysis-utility)
 
 ## Index
 - [Configuring API Access](./API-Access)
