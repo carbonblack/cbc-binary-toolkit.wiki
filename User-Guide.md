@@ -15,8 +15,8 @@ Generally,
 
 ## Pages
 
-[API Access](./API-Access)
-[Getting Started](./Getting-Started-Out-of-the-Box)
-[Configuring YARA Rules](./Configuring-Yara-Rules)
-[Creating a Feed](./Creating-A-Feed)
-[Troubleshooting](./Troubleshooting)
+*[API Access](./API-Access)
+*[Getting Started](./Getting-Started-Out-of-the-Box)
+*[Configuring YARA Rules](./Configuring-Yara-Rules)
+*[Creating a Feed](./Creating-A-Feed)
+*[Troubleshooting](./Troubleshooting)
