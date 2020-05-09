@@ -3,7 +3,7 @@ If you receive an API response similar to:
 
 ```{"error_code": "FORBIDDEN", "message": "Connector ID A1B2C3D4E5 does not have permission ubs.org.file and action READ on org key ABCDEFGH"}```
 
-Ensure your API Key has the [required permissions](#api-key).
+Ensure your API Key has the [required permissions](./API-Access#option-2-create-a-custom-rbac-access-level).
 
 ## yara_engine: Attempted to init engine with non matching engine config
 
