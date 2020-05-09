@@ -3,6 +3,7 @@
     * [API Access](./APIAccess)
     * [Getting Started Out of the Box](./Getting-Started-Out-of-the-Box)
     * [Configuring YARA Rules](./Configuring-Yara-Rules)
+    * [Creating a Feed](./CreatingAFeed)
   * [BinaryMetadataSchema](./BinaryMetadataSchema)
   * [ConfigObjectInterface](./ConfigObjectInterface)
   * [DeveloperGuide](./DeveloperGuide)
