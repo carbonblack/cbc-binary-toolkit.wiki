@@ -53,6 +53,6 @@ carbonblackcloud:
   ssl_verify: True
   expiration_seconds: 3600
 ```
-The toolkit configuration file is [covered in detail further down in the guide.](#editing-your-configuration-file)
+The toolkit configuration file is [covered in detail in Getting Started.](./Getting-Started/#editing-your-configuration-file)
 ### Additional Authentication Information
 For more information on API Keys, Access Level Types, and RBAC Permissions, visit the [Developer Network Authentication Guide.](https://developer.carbonblack.com/reference/carbon-black-cloud/authentication)
