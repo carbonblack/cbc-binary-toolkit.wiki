@@ -6,6 +6,14 @@ Those who want to get up and running with the built-in functionality provided wi
 ## Where do I go if I have questions?
 Review the [troubleshooting](#troubleshooting) section if something isn't working as expected. If you want to modify the toolkit, see the [Developer Guide.](https://github.com/carbonblack/cbc-binary-toolkit/wiki/DeveloperGuide)
 
+## In what order should I follow the guide?
+Generally,
+
+1. [Set up API Access](./API-Access)
+2. Edit your configuration file
+3. [Modify YARA rules](./Configuring-Yara-Rules) (optional)
+4. Run the analysis utility
+
 ## Index
 - [Configuring API Access](./API-Access)
 - [Getting Started Out of the Box](./Getting-Started-Out-of-the-Box)
