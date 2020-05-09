@@ -9,9 +9,9 @@
     * [Configuring YARA Rules](./Configuring-Yara-Rules)
     * [Creating a Feed](./Creating-A-Feed)
     * [Troubleshooting](./Troubleshooting)
-  * [Developer Guide](./DeveloperGuide)
-    * [Replacing The Analysis Engine](./ReplacingTheAnalysisEngine)
-    * [Replacing The Persistence System](./ReplacingThePersistenceSystem)
+  * [Developer Guide](./Developer-Guide)
+    * [Replacing The Analysis Engine](./Replacing-The-Analysis-Engine)
+    * [Replacing The Persistence System](./Replacing-The-Persistence-System)
     * Schemas
       * [BinaryMetadataSchema](./BinaryMetadataSchema)
       * [EngineResponseSchema](./EngineResponseSchema)
