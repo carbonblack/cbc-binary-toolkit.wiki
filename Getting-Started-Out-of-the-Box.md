@@ -47,7 +47,7 @@ At the very least, you must modify the `carbonblackcloud` and `engine` sections 
 | `_provider` | Class name of your chosen persistence provider. Default is the built-in `cbc_binary_toolkit.state.builtin.Persistor` | Fully-qualified class name | 
 | `location` | Pathname of the database file to be opened. Default is ":memory", where the database is stored in RAM. | path-like object | 
 
-The default `:memory` location means there is no state maintained between runs. If you want persistence between runs, use a local database file.
+**The default `:memory` location means there is no state maintained between runs. If you want persistence between runs, use a local database file.**
 
 To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builtin.Persistor`  persistence provider.
 
