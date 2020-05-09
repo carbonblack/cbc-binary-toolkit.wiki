@@ -59,7 +59,7 @@ To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builti
 | `type` | Whether the analysis engine is running [locally or remotely](https://github.com/carbonblack/cbc-binary-toolkit/wiki/ReplacingTheAnalysisEngine#local-vs-remote-analysis-engines). Only `local `analysis is currently supported. | `local` | `local`
 | `_provider` | Class name of your chosen analysis engine | Fully-qualified class name | `cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory`
 
-The `engine` section of your configuration file is extensible -- you may add or remove parameters and adjust the analysis utility code accordingly. See the [Developer Guide](https://github.com/carbonblack/cbc-binary-toolkit/wiki/DeveloperGuide) for more information.
+The `engine` section of your configuration file is extensible -- you may add or remove parameters and adjust the analysis utility code accordingly. See the [Developer Guide](./Developer-Guide) for more information.
 
 For example, the YARA analysis engine requires a `rules_file` parameter to tell the engine where to look for YARA rules.
 
