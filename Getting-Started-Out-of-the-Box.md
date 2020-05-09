@@ -29,7 +29,6 @@ At the very least, you must modify the `carbonblackcloud` and `engine` sections 
 | `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | `True` |
 | `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | `3600` |
 
-### `carbonblackcloud` parameter explanations
 
 `url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. 
 
