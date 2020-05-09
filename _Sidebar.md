@@ -1,3 +1,4 @@
+  # Binary Analysis Utility
   * [Home](./Home)
   * [User Guide](./User-Guide)
     * [API Access](./API-Access)
