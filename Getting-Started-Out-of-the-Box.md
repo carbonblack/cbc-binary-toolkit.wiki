@@ -1,13 +1,11 @@
 This section includes 
 
-**1. [Components Included Out of the Box](#components-included-out-of-the-box)**
-* Analysis Utility
-* Built-in State Management Database
-* YARA analysis engine
+**1. [Editing Configuration File](#editing-your-configuration-file)
 
-**2. [How to use Out of the Box Functionality](#how-to-use-out-of-the-box-functionality)**
-* Editing your configuration file
-* Running the analysis utility
+**2. [Running the Analysis Utility](#running-the-analysis-utility)
+
+**3. [Components Included Out of the Box]((#components-included-out-of-the-box)**
+
 ### Assumptions  
 1. The Toolkit has been installed via pip
 
