@@ -9,17 +9,20 @@
     * [Configuring YARA Rules](./Configuring-Yara-Rules)
     * [Creating a Feed](./Creating-A-Feed)
     * [Troubleshooting](./Troubleshooting)
-  * [BinaryMetadataSchema](./BinaryMetadataSchema)
-  * [ConfigObjectInterface](./ConfigObjectInterface)
-  * [DeveloperGuide](./DeveloperGuide)
-  * [EngineFactoryObjectInterface](./EngineFactoryObjectInterface)
-  * [EngineObjectInterface](./EngineObjectInterface)
-  * [EngineResponseSchema](./EngineResponseSchema)
-  * [IOCSchema](./IOCSchema)
-  * [PersistorFactoryObjectInterface](./PersistorFactoryObjectInterface)
-  * [PersistorObjectInterface](./PersistorObjectInterface)
-  * [ReplacingTheAnalysisEngine](./ReplacingTheAnalysisEngine)
-  * [ReplacingThePersistenceSystem](./ReplacingThePersistenceSystem)
+  * [Developer Guide](./DeveloperGuide)
+  * [Replacing The Analysis Engine](./ReplacingTheAnalysisEngine)
+  * [Replacing The Persistence System](./ReplacingThePersistenceSystem)
+    * [Schemas]
+      * [BinaryMetadataSchema](./BinaryMetadataSchema)
+      * [EngineResponseSchema](./EngineResponseSchema)
+      * [IOCSchema](./IOCSchema)
+    * [Interfaces]
+      * [ConfigObjectInterface](./ConfigObjectInterface)
+      * [EngineFactoryObjectInterface](./EngineFactoryObjectInterface)
+      * [EngineObjectInterface](./EngineObjectInterface)
+      * [PersistorFactoryObjectInterface](./PersistorFactoryObjectInterface)
+      * [PersistorObjectInterface](./PersistorObjectInterface)
+
   
 
 
