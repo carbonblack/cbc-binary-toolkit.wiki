@@ -13,7 +13,7 @@
     * Replace Components
       * [Analysis Engine](./Replacing-The-Analysis-Engine)
       * [Persistence System](./Replacing-The-Persistence-System)
-    *[Architecture Overview](./ArchitecturalOverview)
+    * [Architecture Overview](./ArchitecturalOverview)
     * Schemas
       * [BinaryMetadataSchema](./BinaryMetadataSchema)
       * [EngineResponseSchema](./EngineResponseSchema)
