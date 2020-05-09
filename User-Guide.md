@@ -9,13 +9,7 @@ Generally,
 
 1. [Configure API Access](./API-Access)
 2. [Edit your configuration file](./Getting-Started-Out-of-the-Box#editing-your-configuration-file)
-3. [Modify YARA rules](./Configuring-Yara-Rules) (optional)
+3. [Configure YARA rules](./Configuring-Yara-Rules) (optional)
 4. [Run the analysis utility](./Getting-Started-Out-of-the-Box#running-the-analysis-utility)
 
-## Index
-- [Configuring API Access](./API-Access)
-- [Getting Started Out of the Box](./Getting-Started-Out-of-the-Box)
-- [Configuring YARA rules](./Configuring-Yara-Rules)
-- [How to Create a Feed](./Creating-A-Feed)
-- [Troubleshooting](./Troubleshooting)
 
