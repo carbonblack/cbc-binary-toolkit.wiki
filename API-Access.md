@@ -7,7 +7,7 @@ This section includes
 
 If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](./getting-started-out-of-the-box)
 ## Creating an API Key
-The toolkit uses CBAPI to communicate with the Carbon Black Cloud. CBAPI requires an API Key. This toolkit communicates with the Unified Binary Store (UBS) and ThreatHunter Feeds. Therefore, your API Key must have access to UBS and Feeds.
+The Toolkit uses CBAPI to communicate with the Carbon Black Cloud. CBAPI requires an API Key. This Toolkit communicates with the Unified Binary Store (UBS) and ThreatHunter Feeds. Therefore, your API Key must have access to UBS and Feeds.
 
 This can be achieved by creating a key with `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. 
 
@@ -33,9 +33,9 @@ Use the Custom (RBAC) Access Level created above to make a new API Key.
 #### `Settings -> API Access -> API Keys Tab -> + Add API Key -> Access Level Type Dropdown  [Custom] -> Custom access level dropdown [level with Feeds and UBS permissions]`
 ![Creating a custom RBAC Access Level](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/customKey.gif)
 
-Once an API Key with the required permissions has been created, it can be used in the toolkit.
+Once an API Key with the required permissions has been created, it can be used in the Toolkit.
 ## Credentials in Configuration File
-After creating an API Key with UBS and Feeds access, you must put the key in your configuration file. The toolkit expects an `api_token`, which is a concatenation of an API Key's Secret Key and Key ID. The values below can be found in your Carbon Black Cloud console, and are unique to your organization and API Key.
+After creating an API Key with UBS and Feeds access, you must put the key in your configuration file. The Toolkit expects an `api_token`, which is a concatenation of an API Key's Secret Key and Key ID. The values below can be found in your Carbon Black Cloud console, and are unique to your organization and API Key.
 | Name | Example Value |
 | ----- | ----- |
 | Org Key| `P1Q2R3S4` |
@@ -43,7 +43,7 @@ After creating an API Key with UBS and Feeds access, you must put the key in you
 | API Key ID | 1234 |
 | `api_token` | `ABCDEFGH/1234` |
 
-In this example, the `carbonblackcloud` section of the toolkit configuration file would look similar to this:
+In this example, the `carbonblackcloud` section of the Toolkit configuration file would look similar to this:
 
 ```
 carbonblackcloud:
@@ -53,6 +53,6 @@ carbonblackcloud:
   ssl_verify: True
   expiration_seconds: 3600
 ```
-The toolkit configuration file is [covered in detail in Getting Started.](./Getting-Started-Out-of-the-Box/#editing-your-configuration-file)
+The Toolkit configuration file is [covered in detail in Getting Started.](./Getting-Started-Out-of-the-Box/#editing-your-configuration-file)
 ### Additional Authentication Information
 For more information on API Keys, Access Level Types, and RBAC Permissions, visit the [Developer Network Authentication Guide.](https://developer.carbonblack.com/reference/carbon-black-cloud/authentication)
