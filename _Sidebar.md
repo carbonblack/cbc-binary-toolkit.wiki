@@ -2,6 +2,7 @@
   * [User Guide](./User-Guide)
     * [API Access](./API-Access)
     * [Getting Started Out of the Box](./Getting-Started-Out-of-the-Box)
+        * [Components](./Getting-Started-Out-of-the-Box#components-included-out-of-the-box)
     * [Configuring YARA Rules](./Configuring-Yara-Rules)
     * [Creating a Feed](./Creating-A-Feed)
     * [Troubleshooting](./Troubleshooting)
