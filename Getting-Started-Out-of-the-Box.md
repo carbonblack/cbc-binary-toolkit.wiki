@@ -32,7 +32,7 @@ At the very least, you must modify the `carbonblackcloud` and `engine` sections 
 
 `url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. 
 
-`api_token` will be a concatenation of an API Secret Key and API Key ID. See [Credentials in Configuration File](#credentials-in-configuration-file) for more detail. 
+`api_token` will be a concatenation of an API Secret Key and API Key ID. See [Credentials in Configuration File](./API-Access/#credentials-in-configuration-file) for more detail. 
 
 `org_key` can be found in your Carbon Black Cloud Console, under `Settings -> API Access -> API Keys`.
 
