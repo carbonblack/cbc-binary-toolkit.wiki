@@ -66,6 +66,50 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 | ------------ | ------------ | --- | ---- |
 | `rules_file` | Location of file containing YARA rules | path-like object | `__file__/example_rule.yara` |
 
+# Running the Analysis Utility
+
+## Analyze
+
+There are two options for inputting hashes into the toolkit: 
+1. CSV file with one hash per line:
+```console
+user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
+```
+Here, we tell the toolkit to `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
+
+2. JSON string containing hashes:
+
+```
+user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
+```
+Enclose each hash in quotes, and wrap the whole list in brackets.
+
+## Clear
+Clear all Reports from the persistor:
+```console
+user@machine:~$ cbc-binary-analysis clear
+```
+
+Clear Reports from the persistor completed before a specific timestamp. Timestamp must be in ISO 8601 date format (`YYYY-MM-DD HH:MM:SS.SSS`):
+```console
+user@machine:~$ cbc-binary-analysis clear --timestamp 2020-01-02 10:30:00.000
+```
+
+A confirmation prompt will ask to confirm the clearing of reports. To skip this prompt, use the `--force` flag:
+
+```console
+user@machine:~$ cbc-binary-analysis clear --force
+```
+
+The force flag can be used with or without a specific `timestamp`.
+## Restart
+Resume analysis on hashes that have already been ingested, but did not finish analysis and sending the results to the Carbon Black Cloud:
+```console
+user@machine:~$ cbc-binary-analysis restart
+```
+For all command line options, see the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal.
+
+
 # Components Included Out of the Box
 The toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
 
@@ -144,49 +188,3 @@ engine:
 Many open and closed source repositories of YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in the `engine:` section of your configuration file to use a different rules file. See [Configuring YARA Rules](#configuring-yara-rules) for detailed instructions.
 
 
-
-# How to use Out of the Box Functionality
-After installing the toolkit through pip, you must edit your configuration file. 
-
-## Running the Analysis Utility
-
-### Analyze
-
-There are two options for inputting hashes into the toolkit: 
-1. CSV file with one hash per line:
-```console
-user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
-```
-Here, we tell the toolkit to `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
-
-2. JSON string containing hashes:
-
-```
-user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
-```
-Enclose each hash in quotes, and wrap the whole list in brackets.
-
-### Clear
-Clear all Reports from the persistor:
-```console
-user@machine:~$ cbc-binary-analysis clear
-```
-
-Clear Reports from the persistor completed before a specific timestamp. Timestamp must be in ISO 8601 date format (`YYYY-MM-DD HH:MM:SS.SSS`):
-```console
-user@machine:~$ cbc-binary-analysis clear --timestamp 2020-01-02 10:30:00.000
-```
-
-A confirmation prompt will ask to confirm the clearing of reports. To skip this prompt, use the `--force` flag:
-
-```console
-user@machine:~$ cbc-binary-analysis clear --force
-```
-
-The force flag can be used with or without a specific `timestamp`.
-### Restart
-Resume analysis on hashes that have already been ingested, but did not finish analysis and sending the results to the Carbon Black Cloud:
-```console
-user@machine:~$ cbc-binary-analysis restart
-```
-For all command line options, see the [`Running Binary Analysis tool`](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md#running-binary-analysis-tool) section in the README for detailed usage, or run `cbc-binary-analysis --help` from your terminal.
