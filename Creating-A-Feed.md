@@ -1,10 +1,10 @@
 This section includes creating a Feed with:
 
-1. [CBAPI Example Script](#with-cbapi-example-script)
-2. [API Requests in Postman](#with-api-requests)
-3. [cURL](#with-curl)
+1. [CBAPI Example Script](#cbapi-example-script)
+2. [API Requests in Postman](#api-requests)
+3. [cURL](#curl)
  
-## With CBAPI Example Script
+## CBAPI Example Script
 CBAPI-Python includes an [example to create a feed](https://github.com/carbonblack/cbapi-python/blob/master/examples/threathunter/create_feed.py) through the command line.
 
 ```console
@@ -24,7 +24,7 @@ user@machine:~$ python cbapi-python/examples/threathunter/create_feed.py --name=
 ```
 
 The `id` is listed in the output of the example script. Copy this value into `feed_id` in your configuration file.
-## With API Requests
+## API Requests
 
 [Postman](https://www.postman.com/) is a useful tool for sending API requests through a GUI. You can import this [ThreatHunter Feed Operations Collection](https://www.getpostman.com/collections/1c10645bc25d378af243) via url. 
 
@@ -34,7 +34,7 @@ In Postman, use the "Create new private feed" request to make a new feed. Be sur
 
 
 
-## With cURL
+## cURL
 ```console
 user@machine:~$ curl --location --request POST 'https://defense-<environment>.conferdeploy.net/threathunter/feedmgr/v2/orgs/MYORGID/feeds' \
 --header 'X-Auth-Token: MYAPISECRETKEY/MYAPIKEYID' \
