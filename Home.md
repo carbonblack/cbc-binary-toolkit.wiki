@@ -8,6 +8,6 @@ This Wiki includes a User Guide and a Developer Guide. The guides include instru
 For those looking to use the Toolkit to analyze binaries captured by Carbon Black Cloud.
 
 ### Modify the Toolkit
-**[Developer Guide](DeveloperGuide)**
+**[Developer Guide](Developer-Guide)**
 
 For those looking to extend the code of the Toolkit.
