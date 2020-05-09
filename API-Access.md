@@ -6,7 +6,7 @@ This section includes
 **2. [Adding your API Key to your configuration file](#credentials-in-configuration-file)**
 
 If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](#getting-started-out-of-the-box)
-## API Key
+## Creating an API Key
 The toolkit uses CBAPI to communicate with the Carbon Black Cloud. CBAPI requires an API Key. This toolkit communicates with the Unified Binary Store (UBS) and ThreatHunter Feeds. Therefore, your API Key must have access to UBS and Feeds.
 
 This can be achieved by creating a key with `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. 
