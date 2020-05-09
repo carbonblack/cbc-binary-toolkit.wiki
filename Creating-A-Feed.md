@@ -17,7 +17,7 @@ user@machine:~$ python cbapi-python/examples/threathunter/create_feed.py --name=
                  summary: Binary Analysis YARA Results
 ```
 
-The `id` is listed as output of the example script. Copy this value into `feed_id` in your configuration file.
+The `id` is listed in the output of the example script. Copy this value into `feed_id` in your configuration file.
 ## With API Requests
 
 [Postman](https://www.postman.com/) is a useful tool for sending API requests through a GUI. You can import this [ThreatHunter Feed Operations Collection](https://www.getpostman.com/collections/1c10645bc25d378af243) via url. 
