@@ -7,7 +7,7 @@ Those who want to get up and running with the built-in functionality provided wi
 Review the [troubleshooting](#troubleshooting) section if something isn't working as expected. If you want to modify the toolkit, see the [Developer Guide.](https://github.com/carbonblack/cbc-binary-toolkit/wiki/DeveloperGuide)
 
 ## Index
-- [Configuring API Access](./Configuring-API-Access)
+- [Configuring API Access](./API-Access)
 - [Getting Started Out of the Box](#getting-started-out-of-the-box)
 - [Configuring YARA rules](#configuring-yara-rules)
 - [How to create a Feed](#how-to-create-a-feed)
