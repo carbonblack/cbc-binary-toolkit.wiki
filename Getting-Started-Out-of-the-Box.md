@@ -6,7 +6,7 @@ This section includes
 
 **3. [Components Included Out of the Box](#components-included-out-of-the-box)**
 
-### Assumptions  
+#### Assumptions  
 1. The Toolkit has been installed via pip
 
 `pip install cbc-binary-toolkit` 
