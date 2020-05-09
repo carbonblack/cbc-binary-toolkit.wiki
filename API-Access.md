@@ -1,7 +1,7 @@
 # Configuring API Access 
 This section includes
 
-**1. [How to create an API Key](#api-key)**
+**1. [How to create an API Key](#creating-an-api-key)**
 
 **2. [Adding your API Key to your configuration file](#credentials-in-configuration-file)**
 
