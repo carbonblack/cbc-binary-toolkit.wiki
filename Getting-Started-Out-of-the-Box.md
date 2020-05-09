@@ -4,7 +4,7 @@ This section includes
 
 **2. [Running the Analysis Utility](#running-the-analysis-utility)**
 
-**3. [Components Included Out of the Box]((#components-included-out-of-the-box)**
+**3. [Components Included Out of the Box](#components-included-out-of-the-box)**
 
 ### Assumptions  
 1. The Toolkit has been installed via pip
