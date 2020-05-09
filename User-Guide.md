@@ -3,7 +3,7 @@
 Those who want to get up and running with the built-in functionality provided with the Toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
 ## Where do I go if I have questions?
-Review the [troubleshooting](./Troubleshooting) section if something isn't working as expected. If you want to modify the Toolkit, see the [Developer Guide.](https://github.com/carbonblack/cbc-binary-Toolkit/wiki/DeveloperGuide)
+Review the [troubleshooting](./Troubleshooting) section if something isn't working as expected. If you want to modify the Toolkit, see the [Developer Guide.](https://github.com/carbonblack/cbc-binary-Toolkit/wiki/Developer-Guide)
 
 ## In what order should I follow the guide?
 Generally,
