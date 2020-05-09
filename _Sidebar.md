@@ -11,8 +11,8 @@
     * [Troubleshooting](./Troubleshooting)
   * [Developer Guide](./Developer-Guide)
     * Replace Components
-      * [Replacing The Analysis Engine](./Replacing-The-Analysis-Engine)
-      * [Replacing The Persistence System](./Replacing-The-Persistence-System)
+      * [Analysis Engine](./Replacing-The-Analysis-Engine)
+      * [Persistence System](./Replacing-The-Persistence-System)
     * Schemas
       * [BinaryMetadataSchema](./BinaryMetadataSchema)
       * [EngineResponseSchema](./EngineResponseSchema)
