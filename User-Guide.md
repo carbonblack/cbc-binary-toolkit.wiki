@@ -10,6 +10,6 @@ Review the [troubleshooting](#troubleshooting) section if something isn't workin
 - [Configuring API Access](./API-Access)
 - [Getting Started Out of the Box](./Getting-Started-Out-of-the-Box)
 - [Configuring YARA rules](./Configuring-Yara-Rules)
-- [How to create a Feed](./Creating-A-Feed)
+- [How to Create a Feed](./Creating-A-Feed)
 - [Troubleshooting](./Troubleshooting)
 
