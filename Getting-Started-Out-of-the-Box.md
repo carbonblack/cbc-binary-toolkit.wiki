@@ -1,4 +1,3 @@
-# Getting Started Out of the Box 
 This section includes 
 
 **1. [Components Included Out of the Box](#components-included-out-of-the-box)**
@@ -17,17 +16,17 @@ This section includes
 2. You have [configured CBAPI](./API-Access)
 3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
-## Components Included Out of the Box
+# Components Included Out of the Box
 The toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
 
 
-### Analysis Utility
+## Analysis Utility
 The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
 See the [`How to use Out of the Box Functionality`](https://github.com/carbonblack/cbc-binary-toolkit/wiki/UserGuide#how-to-use-out-of-the-box-functionality) section below for instructions on running the utility.
 
 
-#### How the Analysis Utility example steps through execution
+### How the Analysis Utility example steps through execution
 The example analysis utility
 1. Loads your configuration file (put link to configuring the file)
 2. Initializes the necessary components (put link to components/ maybe diagram), then
@@ -42,11 +41,11 @@ If you choose to `analyze` hashes, the toolkit then
 
 The feed that analysis results are sent to is specified by Feed ID in your configuration file.
 
-#### Data Flow for  Analysis Utility's`analyze` command
+### Data Flow for  Analysis Utility's`analyze` command
 
 ![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/BAT_Data_Flow.jpeg)
 
-### Built-in State Management Database
+## Built-in State Management Database
 We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
  1. `run_state`: tracks checkpoints as hashes travel through the toolkit
@@ -55,14 +54,14 @@ We've included a built-in example for managing the state of hashes you've input 
 
 As a user, you will not interact with the state management database.
 
-### Example YARA Analysis Engine 
+## Example YARA Analysis Engine 
 The YARA analysis engine is using the `yara` Python package. [YARA](https://virustotal.github.io/yara/) is a rule-based static analysis method. With string matching, you can categorize binaries and assign different severities to different categories or rules. 
 
 The engine accepts [binary metadata](https://github.com/carbonblack/cbc-binary-toolkit/wiki/BinaryMetadataSchema), which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in the `engine:` section of your configuration file.
 
 ![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/Yara_Flow.png)
 
-#### How to use the example YARA Analysis Engine
+### How to use the example YARA Analysis Engine
 
 The example YARA engine is located at `cbc_binary_toolkit_examples/engine/yara_local/yara_engine.py`. It uses one rule, called `CompanyMatch`. 
 
@@ -94,16 +93,16 @@ engine:
 
 Many open and closed source repositories of YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in the `engine:` section of your configuration file to use a different rules file. See [Configuring YARA Rules](#configuring-yara-rules) for detailed instructions.
 
-## How to use Out of the Box Functionality
+# How to use Out of the Box Functionality
 After installing the toolkit through pip, you must edit your configuration file. 
 
-### Editing your configuration file
+## Editing your configuration file
 The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`
 
 At the very least, you must modify the `carbonblackcloud` and `engine` sections to make the toolkit functional.
 
-### Configuration fields
-#### `carbonblackcloud`
+## Configuration fields
+### `carbonblackcloud`
 | Parameter | Definition | Format | Example Value |
 | ------------ | ------------------- | --- | ----- |
 | `url`          | Base URL of your Carbon Black Cloud server | https://defense-<environment\>.conferdeploy.net | `https://defense-prod05.conferdeploy.net` |
@@ -112,7 +111,7 @@ At the very least, you must modify the `carbonblackcloud` and `engine` sections 
 | `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | `True` |
 | `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | `3600` |
 
-#### `carbonblackcloud` parameter explanations
+### `carbonblackcloud` parameter explanations
 
 `url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. 
 
@@ -124,7 +123,7 @@ At the very least, you must modify the `carbonblackcloud` and `engine` sections 
 
 `expiration_seconds` is how long the links to download binaries from AWS S3 will be valid for. This may need to be adjusted depending on how quickly your analysis engine can process binaries. With the included YARA analysis engine, `3600` seconds (60 minutes) is more than sufficient.
 
-### `database`
+## `database`
 | Parameter | Definition | Format |
 | ------------ | ------------ | --- |
 | `_provider` | Class name of your chosen persistence provider. Default is the built-in `cbc_binary_toolkit.state.builtin.Persistor` | Fully-qualified class name | 
@@ -134,7 +133,7 @@ The default `:memory` location means there is no state maintained between runs. 
 
 To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builtin.Persistor`  persistence provider.
 
-### `engine` 
+## `engine` 
 | Parameter | Definition | Format | Example Value |
 | ------------ | -------------------- | --- | ---- |
 | `name` | Name of your analysis engine. Used in [engine responses](https://github.com/carbonblack/cbc-binary-toolkit/wiki/EngineResponseSchema) and referenced in reports sent to Carbon Black Cloud. | String | `"Yara"`
@@ -150,9 +149,9 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 | ------------ | ------------ | --- | ---- |
 | `rules_file` | Location of file containing YARA rules | path-like object | `__file__/example_rule.yara` |
 
-### Running the Analysis Utility
+## Running the Analysis Utility
 
-#### Analyze
+### Analyze
 
 There are two options for inputting hashes into the toolkit: 
 1. CSV file with one hash per line:
@@ -168,7 +167,7 @@ user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hasht
 ```
 Enclose each hash in quotes, and wrap the whole list in brackets.
 
-#### Clear
+### Clear
 Clear all Reports from the persistor:
 ```console
 user@machine:~$ cbc-binary-analysis clear
@@ -186,7 +185,7 @@ user@machine:~$ cbc-binary-analysis clear --force
 ```
 
 The force flag can be used with or without a specific `timestamp`.
-#### Restart
+### Restart
 Resume analysis on hashes that have already been ingested, but did not finish analysis and sending the results to the Carbon Black Cloud:
 ```console
 user@machine:~$ cbc-binary-analysis restart
