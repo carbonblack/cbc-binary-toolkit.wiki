@@ -18,7 +18,7 @@ This section includes
 # Editing your configuration file
 The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`
 
-At the very least, you must modify the `carbonblackcloud` and `engine` sections to make the toolkit functional.
+At the very least, you must modify the `carbonblackcloud` and `engine` sections to make the Toolkit functional.
 
 ## Configuration fields
 ### `carbonblackcloud`
@@ -55,7 +55,7 @@ To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builti
 | Parameter | Definition | Format | Example Value |
 | ------------ | -------------------- | --- | ---- |
 | `name` | Name of your analysis engine. Used in [engine responses](https://github.com/carbonblack/cbc-binary-toolkit/wiki/EngineResponseSchema) and referenced in reports sent to Carbon Black Cloud. | String | `"Yara"`
-| `feed_id` | The [Feed ID](#how-to-create-a-feed) where the toolkit should send analysis results to. Can be retrieved from [Carbon Black Cloud Feed API](https://developer.carbonblack.com/reference/carbon-black-cloud/cb-threathunter/latest/feed-api/) | 21 alphanumeric characters| `578FTEQBNWSHCPGIXD4R3`
+| `feed_id` | The [Feed ID](#how-to-create-a-feed) where the Toolkit should send analysis results to. Can be retrieved from [Carbon Black Cloud Feed API](https://developer.carbonblack.com/reference/carbon-black-cloud/cb-threathunter/latest/feed-api/) | 21 alphanumeric characters| `578FTEQBNWSHCPGIXD4R3`
 | `type` | Whether the analysis engine is running [locally or remotely](https://github.com/carbonblack/cbc-binary-toolkit/wiki/ReplacingTheAnalysisEngine#local-vs-remote-analysis-engines). Only `local `analysis is currently supported. | `local` | `local`
 | `_provider` | Class name of your chosen analysis engine | Fully-qualified class name | `cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory`
 
@@ -71,12 +71,12 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 
 ## Analyze
 
-There are two options for inputting hashes into the toolkit: 
+There are two options for inputting hashes into the Toolkit: 
 1. CSV file with one hash per line:
 ```console
 user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
 ```
-Here, we tell the toolkit to `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
+Here, we `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
 
 2. JSON string containing hashes:
 
@@ -112,11 +112,11 @@ For all command line options, see the [`Running Binary Analysis tool`](https://g
 
 
 # Components Included Out of the Box
-The toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
+The Toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
 
 
 ## Analysis Utility
-The analysis utility is your entry point to the toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
+The analysis utility is your entry point to the Toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
 ### How the Analysis Utility example steps through execution
 The example analysis utility
@@ -124,7 +124,7 @@ The example analysis utility
 2. Initializes the necessary components (put link to components/ maybe diagram), then
 3. Executes your desired functionality: `analyze`, `clear`, or `restart`.  
 
-If you choose to `analyze` hashes, the toolkit then 
+If you choose to `analyze` hashes, the Toolkit then 
 
 4. Communicates with the Unified Binary Store (UBS)
 5. Gives the metadata retrieved from the UBS to the analysis engine
@@ -140,7 +140,7 @@ The feed that analysis results are sent to is specified by Feed ID in your confi
 ## Built-in State Management Database
 We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
- 1. `run_state`: tracks checkpoints as hashes travel through the toolkit
+ 1. `run_state`: tracks checkpoints as hashes travel through the Toolkit
 
  2. `report_item`: stores Reports queued for dispatch to the Carbon Black Cloud.
 
@@ -173,7 +173,7 @@ rule CompanyMatch
 
 This rule looks in a binary for the case-insensitive strings "microsoft" or "google". The rule has a low severity value of 2, because these are not signs of malicious behavior. 
 
-To use this example engine, copy the values from `cbc_binary_toolkit_examples/engine/yara_local/conf.yaml.example` to your toolkit configuration file and replace `feed_id` with a real Feed ID. For reference, the example YARA configuration is below.
+To use this example engine, copy the values from `cbc_binary_toolkit_examples/engine/yara_local/conf.yaml.example` to your Toolkit configuration file and replace `feed_id` with a real Feed ID. For reference, the example YARA configuration is below.
 ```
 engine:
   name: Yara
