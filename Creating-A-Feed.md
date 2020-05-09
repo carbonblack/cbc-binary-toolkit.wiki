@@ -1,5 +1,3 @@
-# How to Create a Feed
-
 ## With CBAPI Example Script
 CBAPI-Python includes an [example to create a feed](https://github.com/carbonblack/cbapi-python/blob/master/examples/threathunter/create_feed.py) through the command line.
 
