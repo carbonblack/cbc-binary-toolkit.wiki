@@ -1,4 +1,4 @@
-To use custom YARA rules, use the example rules file or create your own.
+To use custom YARA rules, modify the example rules file or create your own.
 
 ### Using the Example Rules File
 The file is located at `src/cbc_binary_toolkit_examples/engine/yara_local/example_rule.yara`. 
