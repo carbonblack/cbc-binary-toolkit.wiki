@@ -1,7 +1,7 @@
   * [Home](./Home)
   * [UserGuide](./UserGuide)
     * [API Access](./APIAccess)
-    * [Getting Started Out of the Box](./GettingStartedOutoftheBox)
+    * [Getting Started Out of the Box](./Getting-Started-Out-of-the-Box)
   * [BinaryMetadataSchema](./BinaryMetadataSchema)
   * [ConfigObjectInterface](./ConfigObjectInterface)
   * [DeveloperGuide](./DeveloperGuide)
