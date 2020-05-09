@@ -93,10 +93,7 @@ engine:
 
 Many open and closed source repositories of YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in the `engine:` section of your configuration file to use a different rules file. See [Configuring YARA Rules](#configuring-yara-rules) for detailed instructions.
 
-# How to use Out of the Box Functionality
-After installing the toolkit through pip, you must edit your configuration file. 
-
-## Editing your configuration file
+# Editing your configuration file
 The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`
 
 At the very least, you must modify the `carbonblackcloud` and `engine` sections to make the toolkit functional.
@@ -148,6 +145,9 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 | Parameter for YARA | Definition | Format | Example Value | 
 | ------------ | ------------ | --- | ---- |
 | `rules_file` | Location of file containing YARA rules | path-like object | `__file__/example_rule.yara` |
+
+# How to use Out of the Box Functionality
+After installing the toolkit through pip, you must edit your configuration file. 
 
 ## Running the Analysis Utility
 
