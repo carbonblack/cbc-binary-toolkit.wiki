@@ -7,7 +7,7 @@ Review the [troubleshooting](./Troubleshooting) section if something isn't worki
 ## In what order should I follow the guide?
 Generally,
 
-1. [Set up API Access](./API-Access)
+1. [Configure API Access](./API-Access)
 2. Edit your configuration file
 3. [Modify YARA rules](./Configuring-Yara-Rules) (optional)
 4. Run the analysis utility
