@@ -10,12 +10,11 @@ This section includes
 * Editing your configuration file
 * Running the analysis utility
 ### Assumptions  
-These are the assumptions we make when using this system as-is:
 1. The Toolkit has been installed via pip
 
 `pip install cbc-binary-toolkit` 
 
-2. You have [configured CBAPI](#configuring-api-access)
+2. You have [configured CBAPI](./API-Access)
 3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
 ## Components Included Out of the Box
