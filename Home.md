@@ -1,6 +1,7 @@
-# CBC Binary Toolkit
+This Wiki includes a User Guide and a Developer Guide. The guides include instructions for running the Toolkit and guidelines for how to modify the Toolkit to suit your needs. 
 
-[**TK:** Overall description of what's in this Wiki.]
-
+### Get Up and Running Quickly
 * [User Guide](User-Guide) - For those looking to use the Toolkit to analyze binaries captured by Carbon Black Cloud.
+
+### Modify the Toolkit
 * [Developer Guide](DeveloperGuide) - For those looking to extend the code of the Toolkit.
