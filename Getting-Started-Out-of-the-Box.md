@@ -147,7 +147,7 @@ We've included a built-in example for managing the state of hashes you've input 
 As a user, you will not interact with the state management database.
 
 ## Example YARA Analysis Engine 
-The YARA analysis engine is using the `yara` Python package. [YARA](https://virustotal.github.io/yara/) is a rule-based static analysis method. With string matching, you can categorize binaries and assign different severities to different categories or rules. 
+The YARA analysis engine is using the `yara-python` package. [YARA](https://virustotal.github.io/yara/) is a rule-based static analysis method. With string matching, you can categorize binaries and assign different severities to different categories or rules. 
 
 The engine accepts [binary metadata](https://github.com/carbonblack/cbc-binary-toolkit/wiki/BinaryMetadataSchema), which contains a link to download the binary from AWS S3. After downloading, the binary is checked against the rules in the `rules_file`. The location of the rules file is specified in the `engine:` section of your configuration file.
 
