@@ -183,6 +183,6 @@ engine:
   rules_file: __file__/example_rule.yara
 ```
 
-Many open and closed source repositories of YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in the `engine:` section of your configuration file to use a different rules file. See [Configuring YARA Rules](#configuring-yara-rules) for detailed instructions.
+Many open and closed source repositories of YARA rules are available online. To make the example more useful, edit the `example_rule.yara` file and add more rules. You may also edit the `rules_file` value in the `engine:` section of your configuration file to use a different rules file. See [Configuring YARA Rules](./Configuring-Yara-Rules) for detailed instructions.
 
 
