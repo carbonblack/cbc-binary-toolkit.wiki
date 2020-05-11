@@ -14,8 +14,16 @@ Takes the received hash values and checks them against the database. Hashes that
 
 ### Carbon Black Cloud Data Retrieval
 
+Retrieves the metadata of each item to be analyzed, including the URL from which the contents of the item to be analyzed may be downloaded.
+
 ### Analysis Engine
+
+Actually analyzes each item to find Indicators of Compromise. [This component may be replaced](ReplacingTheAnalysisEngine).
 
 ### Reporting
 
+Collects the Indicators of Compromise that are found by the analysis engine, and formats them into reports which are fed back to the Carbon Black Cloud.
+
 ### Database (Persistence)
+
+Stores the hash values of items that have been previously analyzed, and also temporarily holds report data items before they are sent to the Carbon Black Cloud.  [This component may be replaced](ReplacingThePersistenceSystem).
