@@ -1,6 +1,6 @@
-# Carbon Black Cloud Binary Toolkit (Toolkit)
+# Carbon Black Cloud Binary Toolkit
 
-This Wiki includes a User Guide and a Developer Guide. The guides include instructions for running the Toolkit and guidelines for how to modify the Toolkit to suit your needs. 
+This Wiki includes a User Guide and a Developer Guide. The guides include instructions for running the Carbon Black Cloud Binary Toolkit (i.e. Toolkit) and guidelines for how to modify the Toolkit to suit your needs. 
 
 ## I want to...
 
