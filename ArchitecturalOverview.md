@@ -18,7 +18,7 @@ Retrieves the metadata of each item to be analyzed, including the URL from which
 
 ### Analysis Engine
 
-Actually analyzes each item to find Indicators of Compromise. [This component may be replaced](ReplacingTheAnalysisEngine).
+Actually analyzes each item to find Indicators of Compromise. If needed, uses the URL provided to download the item contents for analysis. [This component may be replaced](ReplacingTheAnalysisEngine).
 
 ### Reporting
 
