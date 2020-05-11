@@ -21,7 +21,7 @@ engine:
 
 ### Exiting as default example config file could not be found and no alternative was specified
 
-Make sure the default `binary-analysis-config.yaml.example` configuration file is in the `config` folder.
+Make sure the default `binary-analysis-config.yaml.example` configuration file is in the `config` folder, or specify a custom configuration file with the [`--config` command line argument](https://github.com/carbonblack/cbc-binary-toolkit/wiki/Getting-Started-Out-of-the-Box#editing-your-configuration-file).
 
 ### Error downloading hashes from Unified Binary Store: Received a network connection error...
 
