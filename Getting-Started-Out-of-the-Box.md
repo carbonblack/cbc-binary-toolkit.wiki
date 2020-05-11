@@ -81,7 +81,7 @@ Here, we `analyze` a `--file`, and give the path to our CSV file containing hash
 
 2. JSON string containing hashes:
 
-On Mac, enclose each hash in quotes, and wrap the whole list in brackets.
+On Mac/UNIX, enclose each hash in quotes, and wrap the whole list in brackets.
 ```console
 user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
 ```
