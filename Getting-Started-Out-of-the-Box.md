@@ -31,7 +31,7 @@ To make the utility functional, you must modify the `carbonblackcloud` and `engi
 
 `ssl_verify` can be either `True` or `False`, depending on if you want to verify your connection with the Carbon Black Cloud via SSL.
 
-`expiration_seconds` is how long the links to download binaries from AWS S3 will be valid for. This may need to be adjusted depending on how quickly your analysis engine can process binaries. With the included YARA analysis engine, `3600` seconds (60 minutes) is more than sufficient.
+`expiration_seconds` is how long the [links to download binaries](https://developer.carbonblack.com/reference/carbon-black-cloud/cb-threathunter/latest/universal-binary-store-api/#download) from AWS S3 will be valid for. This may need to be adjusted depending on how quickly your analysis engine can process binaries. With the included YARA analysis engine, `3600` seconds (60 minutes) is more than sufficient.
 
 ## `database`
 | Parameter | Definition | Format |
