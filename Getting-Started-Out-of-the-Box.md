@@ -65,7 +65,7 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 # Running the Analysis Utility
 The analysis utility is your entry point to the Toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
-## Supplying a Custom Configuration
+## Specify a Custom Configuration
 
 | parameter | flag | purpose |
 | ----- | ----- | ----- |
