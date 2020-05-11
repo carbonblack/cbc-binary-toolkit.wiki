@@ -87,7 +87,7 @@ user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hasht
 ```
 On Windows, use the `\` escape sequence:
 ```console
-C:\Users\User cbc-binary-analysis analyze --list [\"hashone64charslong\", \"hashtwo64charslong\"]
+C:\Users\User> cbc-binary-analysis analyze --list [\"hashone64charslong\", \"hashtwo64charslong\"]
 ```
 
 If a hash has been previously analyzed, it will not be analyzed again, unless you `clear` the persistor.
