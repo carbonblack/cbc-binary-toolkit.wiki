@@ -13,14 +13,6 @@ Generally,
 3. [Configure YARA rules](./Configuring-Yara-Rules) (optional)
 4. [Run the analysis utility](./Getting-Started-Out-of-the-Box#running-the-analysis-utility)
 
-#### Assumptions  
-1. The Toolkit has been installed via pip
-
-`pip install cbc-binary-toolkit` 
-
-2. You have [configured CBAPI](./API-Access)
-
-3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
 
 ## Pages
 
@@ -29,3 +21,12 @@ Generally,
 * [Configuring YARA Rules](./Configuring-Yara-Rules)
 * [Creating a Feed](./Creating-A-Feed)
 * [Troubleshooting](./Troubleshooting)
+
+#### Assumptions  
+1. The Toolkit has been installed via pip
+
+`pip install cbc-binary-toolkit` 
+
+2. You have [configured CBAPI](./API-Access)
+
+3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
