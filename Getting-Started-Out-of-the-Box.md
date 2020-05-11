@@ -18,7 +18,7 @@ This section includes
 # Editing your configuration file
 The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`
 
-At the very least, you must modify the `carbonblackcloud` and `engine` sections to make the Toolkit functional.
+To make the utility functional, you must modify the `carbonblackcloud` and `engine` sections to make the Toolkit functional.
 
 ## Configuration fields
 ### `carbonblackcloud`
@@ -68,6 +68,7 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 | `rules_file` | Location of file containing YARA rules | path-like object | `__file__/example_rule.yara` |
 
 # Running the Analysis Utility
+The analysis utility is your entry point to the Toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
 ## Analyze
 
@@ -80,29 +81,45 @@ Here, we `analyze` a `--file`, and give the path to our CSV file containing hash
 
 2. JSON string containing hashes:
 
-```
+On Mac, enclose each hash in quotes, and wrap the whole list in brackets.
+```console
 user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
 ```
-Enclose each hash in quotes, and wrap the whole list in brackets.
+On Windows, use the `\` escape sequence:
+```console
+user@machine:~$ cbc-binary-analysis analyze --list [\"hashone64charslong\", \"hashtwo64charslong\"]
+```
+
+If a hash has been previously analyzed, it will not be analyzed again, unless you `clear` the persistor.
 
 ## Clear
-Clear all Reports from the persistor:
+The `clear` command removes the records of hashes having been processed, which will cause them to be sent to the engine if those hashes are submitted again.
+
+Clear all record of hashes having been processed from the persistor:
 ```console
 user@machine:~$ cbc-binary-analysis clear
 ```
 
-Clear Reports from the persistor completed before a specific timestamp. Timestamp must be in ISO 8601 date format (`YYYY-MM-DD HH:MM:SS.SSS`):
+Clear record of hashes having been processed before a specific timestamp. Timestamp must be in ISO 8601 date format (`YYYY-MM-DD HH:MM:SS.SSS`):
 ```console
 user@machine:~$ cbc-binary-analysis clear --timestamp '2020-01-02 10:30:00.000'
 ```
 
-A confirmation prompt will ask to confirm the clearing of reports. To skip this prompt, use the `--force` flag:
+A confirmation prompt will ask to confirm. To skip this prompt, use the `--force` flag:
 
 ```console
 user@machine:~$ cbc-binary-analysis clear --force
 ```
 
 The force flag can be used with or without a specific `timestamp`.
+
+Remove unsent Reports in addition to hash processing records, with `--reports` or `-r`:
+```console
+user@machine:~$ cbc-binary-analysis clear --reports
+```
+
+The `--reports` flag can be used with or without a `--timestamp`.
+
 ## Restart
 Resume analysis on hashes that have already been ingested, but did not finish analysis and sending the results to the Carbon Black Cloud:
 ```console
@@ -113,10 +130,6 @@ For all command line options, see the [`Running Binary Analysis tool`](https://g
 
 # Components Included Out of the Box
 The Toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
-
-
-## Analysis Utility
-The analysis utility is your entry point to the Toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
 ### How the Analysis Utility example steps through execution
 The example analysis utility
