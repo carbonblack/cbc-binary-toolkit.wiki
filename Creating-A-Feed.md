@@ -1,6 +1,6 @@
 This section includes creating a Feed with:
 
-1. [CBAPI Example Script](#cbapi-example-script)
+1. [CBAPI-Python Example Script](#cbapi-example-script)
 2. [API Requests in Postman](#api-requests)
 3. [cURL](#curl)
  
