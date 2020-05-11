@@ -7,9 +7,8 @@ This section includes
 **3. [Components Included Out of the Box](#components-included-out-of-the-box)**
 
 # Editing your configuration file
-The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`
 
-To make the utility functional, you must modify the `carbonblackcloud` and `engine` sections to make the Toolkit functional.
+You must modify the `carbonblackcloud` and `engine` sections to make the Toolkit functional.
 
 ## Configuration fields
 ### `carbonblackcloud`
@@ -39,7 +38,9 @@ To make the utility functional, you must modify the `carbonblackcloud` and `engi
 | `_provider` | Class name of your chosen persistence provider. Default is the built-in `cbc_binary_toolkit.state.builtin.Persistor` | Fully-qualified class name | 
 | `location` | Pathname of the database file to be opened. Default is ":memory", where the database is stored in RAM. | path-like object | 
 
-**The default `:memory` location means there is no state maintained between runs. If you want persistence between runs, use a local database file.**
+#### Parameter Details
+
+**The default `:memory` location means there is no state maintained between runs.** If you want persistence between runs, use a local database file.
 
 To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builtin.Persistor`  persistence provider.
 
@@ -64,17 +65,34 @@ For example, the YARA analysis engine requires a `rules_file` parameter to tell 
 # Running the Analysis Utility
 The analysis utility is your entry point to the Toolkit. Through command line arguments, you can `analyze` hashes, `clear` hashes from the state management database that have already been analyzed, or `restart` analyzing hashes if an error occurs during runtime and some hashes aren't fully analyzed.
 
+## Supplying a Custom Configuration
+
+| parameter | flag | purpose |
+| ----- | ----- | ----- |
+| `--config` | `-c` | Specify a configuration file location |
+
+The analysis utility can be supplied with the `--config` parameter or `-c` flag to specify where to find your configuration file. If you do not specify a path to a configuration file, the analysis utility defaults to  `cbc-binary-toolkit/config/binary-analysis-config.yaml.example`.
+
+ ```console
+user@machine:~$ cbc-binary-analysis --config /path/to/config.yaml [...]
+```
+
 ## Analyze
+
+| parameter | flag | purpose |
+| ----- | ----- | ----- |
+| `--file` | `-f` | Input a CSV file containing hashes |
+| `--list` | `-l` | Input a JSON string of hashes |
 
 There are two options for inputting hashes into the Toolkit: 
 
-**1. CSV file with one hash per line:**
+1. CSV file with one hash per line:
 ```console
 user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
 ```
 Here, we `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
 
-**2. JSON string containing hashes:**
+2. JSON string containing hashes:
 
 On Mac/UNIX, enclose each hash in quotes, and wrap the whole list in brackets.
 ```console
@@ -88,6 +106,13 @@ C:\Users\User> cbc-binary-analysis analyze --list [\"hashone64charslong\", \"has
 If a hash has been previously analyzed, it will not be analyzed again, unless you `clear` the persistor.
 
 ## Clear
+
+| parameter | flag | purpose |
+| ----- | ----- | ----- |
+| `--timestamp` | N/A | Limit clearing to before `timestamp` |
+| `--force` | N/A | Skip confirmation prompt |
+| `--reports` | `-r` | Remove unsent reports and hash records |
+
 The `clear` command removes the records of hashes having been processed, which will cause them to be sent to the engine if those hashes are submitted again.
 
 Clear all record of hashes having been processed from the persistor:
@@ -106,7 +131,7 @@ A confirmation prompt will ask to confirm. To skip this prompt, use the `--force
 user@machine:~$ cbc-binary-analysis clear --force
 ```
 
-The force flag can be used with or without a specific `timestamp`.
+The `--force` flag can be used with or without a `--timestamp`.
 
 Remove unsent Reports in addition to hash processing records, with `--reports` or `-r`:
 ```console
