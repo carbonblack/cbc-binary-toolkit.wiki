@@ -1,4 +1,4 @@
-# CBC Binary Toolkit User Guide
+# Carbon Black Cloud Binary Toolkit User Guide
 ## Who is this for?
 Those who want to get up and running with the built-in functionality provided with the Toolkit. This includes how to use the example YARA Analysis Engine, as well as details of the built-in SQLite State Management database, and other components.
 
