@@ -67,13 +67,14 @@ The analysis utility is your entry point to the Toolkit. Through command line ar
 ## Analyze
 
 There are two options for inputting hashes into the Toolkit: 
-1. CSV file with one hash per line:
+
+**1. CSV file with one hash per line:**
 ```console
 user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
 ```
 Here, we `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
 
-2. JSON string containing hashes:
+**2. JSON string containing hashes:**
 
 On Mac/UNIX, enclose each hash in quotes, and wrap the whole list in brackets.
 ```console
