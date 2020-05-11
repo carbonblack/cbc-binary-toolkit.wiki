@@ -22,7 +22,7 @@ Generally,
 * [Creating a Feed](./Creating-A-Feed)
 * [Troubleshooting](./Troubleshooting)
 
-#### Assumptions  
+## Assumptions  
 1. The Toolkit has been installed via pip
 
 `pip install cbc-binary-toolkit` 
