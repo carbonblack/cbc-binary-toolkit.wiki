@@ -18,6 +18,7 @@ Use the preset `API` Access Level Type to create a new API Key.
 
 ### Option 2: Create a Custom (RBAC) Access Level
 Step 1. Create a Custom Access Level.
+
 #### `Settings -> API Access -> Access Levels Tab -> + Add Access Level`
 Select the following permissions:
 | Dot Notation Name for Permission | Access Levels | 
@@ -29,6 +30,7 @@ Select the following permissions:
 ![Creating a custom RBAC Access Level](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/customAccessLevel.gif)
 
 Step 2. Create an API Key with a Custom (RBAC) Access Level
+
 Use the Custom (RBAC) Access Level created above to make a new API Key.
 #### `Settings -> API Access -> API Keys Tab -> + Add API Key -> Access Level Type Dropdown  [Custom] -> Custom access level dropdown [level with Feeds and UBS permissions]`
 ![Creating a custom RBAC Access Level](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/customKey.gif)
