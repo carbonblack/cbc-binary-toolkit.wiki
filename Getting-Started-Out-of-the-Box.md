@@ -98,7 +98,7 @@ On Mac/UNIX, enclose each hash in quotes, and wrap the whole list in brackets.
 ```console
 user@machine:~$ cbc-binary-analysis analyze --list ["hashone64charslong", "hashtwo64charslong"]
 ```
-On Windows, use the `\` escape sequence:
+On Windows, use the `\` escape character before each quote:
 ```console
 C:\Users\User> cbc-binary-analysis analyze --list [\"hashone64charslong\", \"hashtwo64charslong\"]
 ```
