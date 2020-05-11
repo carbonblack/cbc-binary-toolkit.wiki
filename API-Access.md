@@ -17,7 +17,7 @@ Use the preset `API` Access Level Type to create a new API Key.
 ![Creating an API Key in the console](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/createAPIKey.gif)
 
 ### Option 2: Create a Custom (RBAC) Access Level
-Step 1. Create a Custom Access Level.
+**Step 1. Create a Custom Access Level.**
 
 #### `Settings -> API Access -> Access Levels Tab -> + Add Access Level`
 Select the following permissions:
@@ -29,7 +29,7 @@ Select the following permissions:
 
 ![Creating a custom RBAC Access Level](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/customAccessLevel.gif)
 
-Step 2. Create an API Key with a Custom (RBAC) Access Level
+**Step 2. Create an API Key with a Custom (RBAC) Access Level.**
 
 Use the Custom (RBAC) Access Level created above to make a new API Key.
 #### `Settings -> API Access -> API Keys Tab -> + Add API Key -> Access Level Type Dropdown  [Custom] -> Custom access level dropdown [level with Feeds and UBS permissions]`
@@ -55,6 +55,6 @@ carbonblackcloud:
   ssl_verify: True
   expiration_seconds: 3600
 ```
-The Toolkit configuration file is [covered in detail in Getting Started.](./Getting-Started-Out-of-the-Box/#editing-your-configuration-file)
+The Toolkit configuration file is covered in [Getting Started Out of the Box.](./Getting-Started-Out-of-the-Box/#editing-your-configuration-file)
 ### Additional Authentication Information
 For more information on API Keys, Access Level Types, and RBAC Permissions, visit the [Developer Network Authentication Guide.](https://developer.carbonblack.com/reference/carbon-black-cloud/authentication)
