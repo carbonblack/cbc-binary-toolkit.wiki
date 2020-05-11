@@ -21,8 +21,9 @@ To make the utility functional, you must modify the `carbonblackcloud` and `engi
 | `ssl_verify`  | Use SSL to verify connection to Carbon Black Cloud | True or False | `True` |
 | `expiration_seconds` | How long links to download binaries from AWS S3 should be valid for, in seconds | Integer | `3600` |
 
+#### Parameter Details
 
-`url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. 
+`url` will be in the form `https://defense-<environment>.conferdeploy.net/`, where `<environment>` is `prod02`, `prod03`, `prod05`, etc. This is unique to your organization.
 
 `api_token` will be a concatenation of an API Secret Key and API Key ID. See [Credentials in Configuration File](./API-Access/#credentials-in-configuration-file) for more detail. 
 
@@ -48,7 +49,9 @@ To get up and running quickly, use the built-in `cbc_binary_toolkit.state.builti
 | `name` | Name of your analysis engine. Used in [engine responses](https://github.com/carbonblack/cbc-binary-toolkit/wiki/EngineResponseSchema) and referenced in reports sent to Carbon Black Cloud. | String | `"Yara"`
 | `feed_id` | The [Feed ID](./Creating-A-Feed) where the Toolkit should send analysis results to. Can be retrieved from [Carbon Black Cloud Feed API](https://developer.carbonblack.com/reference/carbon-black-cloud/cb-threathunter/latest/feed-api/) | 21 alphanumeric characters| `578FTEQBNWSHCPGIXD4R3`
 | `type` | Whether the analysis engine is running [locally or remotely](https://github.com/carbonblack/cbc-binary-toolkit/wiki/ReplacingTheAnalysisEngine#local-vs-remote-analysis-engines). Only `local `analysis is currently supported. | `local` | `local`
-| `_provider` | Class name of your chosen analysis engine | Fully-qualified class name | `cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory`
+| `_provider` | Class name of your chosen analysis engine | Fully-qualified class name | `cbc_binary_toolkit_examples.engine.yara_local.yara_engine.YaraFactory` |
+
+#### Parameter Details
 
 The `engine` section of your configuration file is extensible -- you may add or remove parameters and adjust the analysis utility code accordingly. See the [Developer Guide](./Developer-Guide) for more information.
 
