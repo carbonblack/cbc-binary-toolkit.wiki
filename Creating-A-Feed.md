@@ -5,7 +5,7 @@ This section includes creating a Feed with:
 3. [cURL](#curl)
  
 ## CBAPI Example Script
-CBAPI-Python includes an [example to create a feed](https://github.com/carbonblack/cbapi-python/blob/master/examples/threathunter/create_feed.py) through the command line.
+The Python bindings for CBAPI ([CBAPI-Python](https://github.com/carbonblack/cbapi-python)) include an [example to create a feed](https://github.com/carbonblack/cbapi-python/blob/master/examples/threathunter/create_feed.py) through the command line. Clone the CBAPI-Python repository to your machine to use the examples.
 
 ```console
 user@machine:~$ python cbapi-python/examples/threathunter/create_feed.py --name="Binary Analysis Feed" --owner="Developer Relations" --url="https://www.carbonblack.com/" --summary="Binary Analysis YARA Results" --category="Analysis"
