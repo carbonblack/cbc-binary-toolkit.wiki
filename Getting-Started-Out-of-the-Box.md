@@ -103,7 +103,7 @@ On Windows, use the `\` escape character before each quote:
 C:\Users\User> cbc-binary-analysis analyze --list [\"hashone64charslong\", \"hashtwo64charslong\"]
 ```
 
-If a hash has been previously analyzed, it will not be analyzed again, unless you `clear` the persistor.
+If a hash has been previously analyzed, it will not be analyzed again unless you `clear` the persistor.
 
 ## Clear
 
