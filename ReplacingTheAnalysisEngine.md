@@ -11,7 +11,7 @@ You will have to implement two object classes in Python:
 
 These object classes should be placed somewhere that the Binary Analysis Toolkit code can find them, for example, on the `PYTHONPATH`.
 
-[**TK:** Link to existing Analysis Engine code on "master" branch.]
+The [default analysis engine](https://github.com/carbonblack/cbc-binary-toolkit/blob/master/src/cbc_binary_toolkit_examples/engine/yara_local/yara_engine.py) interfaces with the YARA library to handle analysis of binary data.
 
 ### Local vs. Remote Analysis Engines
 
