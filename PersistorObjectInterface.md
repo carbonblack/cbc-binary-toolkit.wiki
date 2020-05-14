@@ -6,7 +6,7 @@ Your object _must_ implement all methods defined in this reference.
 
 All methods should handle exceptions that can be anticipated, and return the specified "empty" return value if they occur. Serious exceptions indicating bugs in the code or similar can be let through.
 
-Your implementation can inherit from the class `cbc_binary_toolkit.state.manager.BasePersistor`, to ensure that the protocol is properly implemented.
+Your implementation can inherit from the class `cbc_binary_toolkit.state.manager.BasePersistor` (defined [here](https://github.com/carbonblack/cbc-binary-toolkit/blob/master/src/cbc_binary_toolkit/state/manager.py)), to ensure that the protocol is properly implemented.
 
 ### force_close method
 
