@@ -7,4 +7,4 @@ This guide is for those who wish to extend the Binary Toolkit by changing the co
 
 ### Additional Information
 
-* [Architectural Overview](ArchitecturalOverview) - A look at the components in the Binary Analysis Toolkit and how they work.
+* [Architectural Overview](Architectural-Overview) - A look at the components in the Binary Analysis Toolkit and how they work.
