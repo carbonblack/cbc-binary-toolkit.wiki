@@ -1,4 +1,4 @@
-## Binary Toolkit Architectural Overview
+## Binary Analysis Tool Architectural Overview
 
 ![Architectural Diagram](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/binary-toolkit-arch.png)
 
