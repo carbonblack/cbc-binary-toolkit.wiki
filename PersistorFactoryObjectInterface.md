@@ -6,7 +6,7 @@ The fully-qualified class name of the class implementing this interface should b
 
 Your object _must_ implement all methods defined in this reference.
 
-Your implementation can inherit from the class `cbc_binary_toolkit.state.manager.BasePersistorFactory`, to ensure that the protocol is properly implemented.
+Your implementation can inherit from the class `cbc_binary_toolkit.state.manager.BasePersistorFactory` (defined [here](https://github.com/carbonblack/cbc-binary-toolkit/blob/master/src/cbc_binary_toolkit/state/manager.py)), to ensure that the protocol is properly implemented.
 
 ### create_persistor method
 
