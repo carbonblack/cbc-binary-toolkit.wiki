@@ -6,7 +6,7 @@ The fully-qualified class name of the class implementing this interface should b
 
 Your object _must_ implement all methods defined in this reference.
 
-Your implementation can inherit from the class `cbc_binary_toolkit.engine.manager.LocalEngineFactory`, to ensure that the protocol is properly implemented.
+Your implementation can inherit from the class `cbc_binary_toolkit.engine.manager.LocalEngineFactory` (defined [here](https://github.com/carbonblack/cbc-binary-toolkit/blob/master/src/cbc_binary_toolkit/engine/manager.py)), to ensure that the protocol is properly implemented.
 
 ### create_engine method
 
