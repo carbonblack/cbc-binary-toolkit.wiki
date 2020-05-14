@@ -11,7 +11,7 @@ You will have to implement two object classes in Python:
 
 These object classes should be placed somewhere that the Binary Analysis Toolkit code can find them, for example, on the `PYTHONPATH`.
 
-[**TK:** Link to existing Persistor code on "master" branch.]
+The [default persistor](https://github.com/carbonblack/cbc-binary-toolkit/blob/master/src/cbc_binary_toolkit/state/builtin.py) employs SQLite to store the managed state information.
 
 ### Configuring the Persistor
 
