@@ -15,7 +15,7 @@ yara/libyara/scanner.c:681:3: note: use option -std=c99 or -std=gnu99 to compile
 For example, CentOS 7 uses gcc version 4.8.X, and CentOS 6 uses version 4.4.X as the default compiler. 
 
 #### Solution
-To resolve, upgrade gcc to the latest "developer tool" variation for your operating system. 
+Upgrade gcc to the latest "developer tool" variation for your operating system. 
 
 CentOS 7, install the [Red Hat Developer Toolset 9](https://access.redhat.com/documentation/en-us/red_hat_developer_toolset/9/pdf/user_guide/Red_Hat_Developer_Toolset-9-User_Guide-en-US.pdf):
 
@@ -35,7 +35,7 @@ Yara-python fatal error: Python.h: No such file or directory
 #include <Python.h>
 ```
 #### Solution
-To resolve this error, install the Python development libraries:
+Install the Python development libraries:
 
 CentOS 8: 
 `dnf install python36-devel`
@@ -56,7 +56,7 @@ database:
 ```
 #### Solution
 
-To keep state between executions, change the `location` of your state database to a file:
+Change the `location` of your state database to a file:
 
 ```
 database:
@@ -92,7 +92,7 @@ engine:
 The default configuration file was not found, and you did not specify an alternative configuration file.
 
 #### Solution
-Make sure the default `binary-analysis-config.yaml.example` configuration file is in the `config` folder, or specify a custom configuration file with the [`--config` command line argument](https://github.com/carbonblack/cbc-binary-toolkit/wiki/Getting-Started-Out-of-the-Box#editing-your-configuration-file).
+Ensure the default `binary-analysis-config.yaml.example` configuration file is in the `config` folder, or specify a custom configuration file with the [`--config` command line argument](https://github.com/carbonblack/cbc-binary-toolkit/wiki/Getting-Started-Out-of-the-Box#editing-your-configuration-file).
 
 ### Error downloading hashes from Unified Binary Store: Received a network connection error...
 
