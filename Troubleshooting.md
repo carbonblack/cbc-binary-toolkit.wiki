@@ -1,4 +1,65 @@
 This section covers some common errors you may run into as you use the Toolkit.
+### GCC Compile errors 
+If using an older version of gcc (<9.X), you may receive the following error:
+```
+yara-python.c: In function ‘convert_object_to_python’:
+yara-python.c:442:27: warning: comparison between signed and unsigned integer expressions  [-Wsign-compare]
+if (object->value.i != YR_UNDEFINED)
+^
+yara/libyara/scanner.c: In function ‘yr_scanner_get_profiling_info’:
+yara/libyara/scanner.c:681:3: error: ‘for’ loop initial declarations are only allowed in C99 mode
+for (uint32_t i = 0; i < scanner->rules->num_rules; i++)
+^
+yara/libyara/scanner.c:681:3: note: use option -std=c99 or -std=gnu99 to compile your code
+```
+For example, CentOS 7 uses gcc version 4.8.X, and CentOS 6 uses version 4.4.X as the default compiler. 
+
+To resolve, upgrade gcc to the latest "developer tool" variation for your operating system. 
+
+CentOS 7, install the [Red Hat Developer Toolset 9](https://access.redhat.com/documentation/en-us/red_hat_developer_toolset/9/pdf/user_guide/Red_Hat_Developer_Toolset-9-User_Guide-en-US.pdf):
+
+`yum install devtoolset-9`
+
+CentOS 6, install the [Red Hat Developer Toolset 8](https://access.redhat.com/documentation/en-us/red_hat_developer_toolset/8/html/8.0_release_notes/dts8.0_release):
+
+`yum install devtoolset-8`
+
+### Error: Python c libraries are not installed
+
+Without Python development libraries, you may receive this error during runtime:
+
+```
+Yara-python fatal error: Python.h: No such file or directory
+
+#include <Python.h>
+```
+To resolve this error, install the Python development libraries:
+
+CentOS 8: 
+`dnf install python36-devel`
+
+CentOS 7: 
+`yum install devtoolset-9`
+
+CentOS 6:
+`yum install devtoolset-8`
+
+### State (record of which hashes have been processed) is not kept between executions.
+
+Your configuration file may be using the default `:memory:` location for the state database. 
+```
+database:
+	_provider: cbc_binary_toolkit.state.builtin.Persistor
+	location: ":memory:"
+```
+To keep state between executions, change the `location` of your state database to a file:
+
+```
+database:
+	_provider: cbc_binary_toolkit.state.builtin.Persistor
+	location: path/to/databasefile/here.db
+```
+
 
 ### Received error code 403 from API: 
 If you receive an API response similar to:
