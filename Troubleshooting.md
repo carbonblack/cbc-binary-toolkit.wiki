@@ -34,6 +34,7 @@ Yara-python fatal error: Python.h: No such file or directory
 
 #include <Python.h>
 ```
+#### Solution
 To resolve this error, install the Python development libraries:
 
 CentOS 8: 
@@ -53,6 +54,8 @@ database:
 	_provider: cbc_binary_toolkit.state.builtin.Persistor
 	location: ":memory:"
 ```
+#### Solution
+
 To keep state between executions, change the `location` of your state database to a file:
 
 ```
@@ -67,9 +70,13 @@ If you receive an API response similar to:
 
 ```{"error_code": "FORBIDDEN", "message": "Connector ID A1B2C3D4E5 does not have permission ubs.org.file and action READ on org key ABCDEFGH"}```
 
+#### Solution
 Ensure your API Key has the [required permissions](./API-Access#option-2-create-a-custom-rbac-access-level).
 
 ### yara_engine: Attempted to init engine with non matching engine config
+The included example analysis engine expects the `name` field of your engine configuration to be "Yara". If it is different in your configuration file, the engine will not function.
+
+#### Solution
 
 Ensure your engine `name` is `Yara` in your configuration file.
 
@@ -82,7 +89,9 @@ engine:
   ```
 
 ### Exiting as default example config file could not be found and no alternative was specified
+The default configuration file was not found, and you did not specify an alternative configuration file.
 
+#### Solution
 Make sure the default `binary-analysis-config.yaml.example` configuration file is in the `config` folder, or specify a custom configuration file with the [`--config` command line argument](https://github.com/carbonblack/cbc-binary-toolkit/wiki/Getting-Started-Out-of-the-Box#editing-your-configuration-file).
 
 ### Error downloading hashes from Unified Binary Store: Received a network connection error...
