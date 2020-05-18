@@ -14,6 +14,7 @@ yara/libyara/scanner.c:681:3: note: use option -std=c99 or -std=gnu99 to compile
 ```
 For example, CentOS 7 uses gcc version 4.8.X, and CentOS 6 uses version 4.4.X as the default compiler. 
 
+#### Solution
 To resolve, upgrade gcc to the latest "developer tool" variation for your operating system. 
 
 CentOS 7, install the [Red Hat Developer Toolset 9](https://access.redhat.com/documentation/en-us/red_hat_developer_toolset/9/pdf/user_guide/Red_Hat_Developer_Toolset-9-User_Guide-en-US.pdf):
