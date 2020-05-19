@@ -29,4 +29,6 @@ Generally,
 
 2. You have [configured a Carbon Black API Key](./API-Access)
 
-3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
+3. You have read the [README](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/README.md) and installed the requirements via pip
+
+4. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
