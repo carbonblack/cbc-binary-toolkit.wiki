@@ -27,6 +27,6 @@ Generally,
 
 `pip install cbc-binary-toolkit` 
 
-2. You have [configured CBAPI](./API-Access)
+2. You have [configured a Carbon Black API Key](./API-Access)
 
 3. The built-in examples are being used for execution, including the **Analysis Utility**, **Built-in State Management Database**, and **YARA Analysis Engine**.
