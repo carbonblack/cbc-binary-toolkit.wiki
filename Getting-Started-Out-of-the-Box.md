@@ -1,4 +1,4 @@
-This section includes 
+This section includes:
 
 **1. [Editing Configuration File](#editing-your-configuration-file)**
 
@@ -90,7 +90,7 @@ There are two options for inputting hashes into the Toolkit:
 ```console
 user@machine:~$ cbc-binary-analysis analyze --file path/to/hashes.csv
 ```
-Here, we `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
+Here, you will `analyze` a `--file`, and give the path to our CSV file containing hashes, with one per line.
 
 2. JSON string containing hashes:
 
@@ -149,20 +149,20 @@ For all command line options, see the [`Running Binary Analysis tool`](https://g
 
 
 # Components Included Out of the Box
-The Toolkit can be run with minimal configuration out of the box. We've included an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
+The Toolkit can be run with minimal configuration out of the box. Here is an example an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
 
 ### How the Analysis Utility example steps through execution
-The example analysis utility
+The example analysis utility:
 1. Loads your configuration file (put link to configuring the file)
 2. Initializes the necessary components (put link to components/ maybe diagram), then
 3. Executes your desired functionality: `analyze`, `clear`, or `restart`.  
 
 If you choose to `analyze` hashes, the Toolkit then 
 
-4. Communicates with the Unified Binary Store (UBS)
-5. Gives the metadata retrieved from the UBS to the analysis engine
-6. Accepts analysis results from the analysis engine
-7. Stores then sends the analysis results to a Feed 
+1. Communicates with the Unified Binary Store (UBS)
+2. Gives the metadata retrieved from the UBS to the analysis engine
+3. Accepts analysis results from the analysis engine
+4. Stores then sends the analysis results to a Feed 
 
 The feed that analysis results are sent to is specified by Feed ID in your configuration file.
 
@@ -171,7 +171,7 @@ The feed that analysis results are sent to is specified by Feed ID in your confi
 ![Data Flow within the Binary Analysis Toolkit](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/BAT_Data_Flow.jpeg)
 
 ## Built-in State Management Database
-We've included a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
+There is a built-in example for managing the state of hashes you've input for analysis. The example uses SQLite3 with two tables:
 
  1. `run_state`: tracks checkpoints as hashes travel through the Toolkit
 
