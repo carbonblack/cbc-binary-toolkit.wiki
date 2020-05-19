@@ -153,8 +153,8 @@ The Toolkit can be run with minimal configuration out of the box. Here is an exa
 
 ### How the Analysis Utility example steps through execution
 The example analysis utility:
-1. Loads your [configuration file](Getting-Started-Out-of-the-Box#editing-your-configuration-file)
-2. Initializes the necessary components (put link to components/ maybe diagram), then
+1. Loads your [configuration file](#editing-your-configuration-file)
+2. Initializes the necessary components, then
 3. Executes your desired functionality: `analyze`, `clear`, or `restart`.  
 
 If you choose to `analyze` hashes, the Toolkit then 
