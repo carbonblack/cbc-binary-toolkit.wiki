@@ -57,4 +57,4 @@ user@machine:~$ curl --location --request POST 'https://defense-<environment>.co
                  summary: Binary Analysis YARA Results
 ```
 
-Try copying the cURL command into a text editor, substitute in your values, and then copy the command to your command line interface.
+When using the cURL example, it is recommended that you copy the cURL command into a text editor, substitute in your values, and then copy the command to your command line interface.
