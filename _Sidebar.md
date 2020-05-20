@@ -2,12 +2,12 @@
   * [Home](./Home)
   * [User Guide](./User-Guide)
     * [API Access](./API-Access)
+    * [Creating a Feed](./Creating-A-Feed) 
     * [Getting Started](./Getting-Started-Out-of-the-Box)
         * [Configuration File](./Getting-Started-Out-of-the-Box#editing-your-configuration-file)
         * [Usage](./Getting-Started-Out-of-the-Box#how-to-use-out-of-the-box-functionality)
         * [Components](./Getting-Started-Out-of-the-Box#components-included-out-of-the-box)
     * [Configuring YARA Rules](./Configuring-Yara-Rules)
-    * [Creating a Feed](./Creating-A-Feed)
     * [Troubleshooting](./Troubleshooting)
   * [Developer Guide](./Developer-Guide)
     * Replace Components
