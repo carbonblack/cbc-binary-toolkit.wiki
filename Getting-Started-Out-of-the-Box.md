@@ -10,6 +10,8 @@ This section includes:
 
 You must modify the `carbonblackcloud` and `engine` sections to make the Toolkit functional.
 
+An example configuration file is available [here](https://github.com/carbonblack/cbc-binary-toolkit/blob/develop/config/binary-analysis-config.yaml.example).
+
 ## Configuration fields
 ### `carbonblackcloud`
 | Parameter | Definition | Format | Example Value |
