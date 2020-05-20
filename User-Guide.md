@@ -9,10 +9,10 @@ Review the [troubleshooting](./Troubleshooting) section if something isn't worki
 Generally,
 
 1. Install [CBAPI-Python](https://github.com/carbonblack/cbapi-python#getting-started) via pip, if you don't already have it
-  - `pip install cbapi`
-  - follow the [CBAPI-Python README](https://github.com/carbonblack/cbapi-python) for setup instructions
+    - `pip install cbapi`
+    - follow the [CBAPI-Python README](https://github.com/carbonblack/cbapi-python) for setup instructions
 2. Install the toolkit via pip
-  - `pip install cbc-binary-toolkit`
+    - `pip install cbc-binary-toolkit`
 3. [Configure API Access](./API-Access)
 4. [Create a Feed](./Creating-a-Feed) to send analysis results to
 5. [Edit your configuration file](./Getting-Started-Out-of-the-Box#editing-your-configuration-file)
