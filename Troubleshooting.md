@@ -25,6 +25,10 @@ CentOS 6, install the [Red Hat Developer Toolset 8](https://access.redhat.com/do
 
 `yum install devtoolset-8`
 
+OpenSUSE, install gcc9:
+
+`zypper install gcc9`
+
 ### Error: Python c libraries are not installed
 
 Without Python development libraries, you may receive this error during runtime:
