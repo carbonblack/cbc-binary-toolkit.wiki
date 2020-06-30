@@ -1,5 +1,6 @@
   # CBC Binary Toolkit
   * [Home](./Home)
+  * [Performance Metrics](./Performance-Metrics)
   * [User Guide](./User-Guide)
     * [API Access](./API-Access)
     * [Creating a Feed](./Creating-A-Feed) 
