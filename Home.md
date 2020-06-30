@@ -9,6 +9,8 @@ The toolkit provides a quickly configurable and extensible way to improve the co
 
 The example YARA analysis engine included with the toolkit provides a way to improve that monitoring with minimal setup.
 
+For details on the expected performance of CBC Binary Toolkit see [Performance Metrics](Performance-Metrics)
+
 ## I want to...
 
 ### Get Up and Running Quickly
