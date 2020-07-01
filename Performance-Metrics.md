@@ -13,4 +13,4 @@ The following factors will affect the rate at which the `cbc-binary-analysis` to
 * Binary size
 * Network speed
 * Analysis engine processing time
-  * Yara rule complexity and quantity
+  * ie. Yara rule complexity and quantity
