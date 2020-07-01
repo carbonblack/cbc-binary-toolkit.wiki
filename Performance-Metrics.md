@@ -9,7 +9,7 @@ DB size: 4mb bytes
 ```
 
 ### Factors
-The following factors will affect the rate at which the `cbc-binary-analysis` tool can process binaries. You may need to adjust your expiration_seconds based on how many hashes you submit and the rate at which they can be processed otherwise the AWS S3 download url may expire.
+The following factors will affect the rate at which the `cbc-binary-analysis` tool can process binaries. You may need to adjust your expiration_seconds based on how many hashes you submit and the rate at which they can be processed otherwise the AWS S3 download url may expire before the binary is processed.
 * Binary size
 * Network speed
 * Analysis engine processing time
