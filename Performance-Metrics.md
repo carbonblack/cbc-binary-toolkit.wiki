@@ -5,12 +5,15 @@ Binary size: 918kb
 Number of hashes:: 10000
 Time: 2:49:48.382821
 Rate: 1.0188 binary/sec
-DB size: 4mb bytes
+DB size on completetion: 4mb bytes
 ```
 
 ### Factors
-The following factors will affect the rate at which the `cbc-binary-analysis` tool can process binaries. You may need to adjust your configured expiration_seconds based on how many hashes you submit and the rate at which they can be processed otherwise the AWS S3 download url may expire before the binary is processed.
+The following factors will affect the rate at which the `cbc-binary-analysis` tool can process binaries. 
+
 * Binary size
 * Network speed
 * Analysis engine processing time
   * ie. Yara rule complexity and quantity
+
+You may need to adjust your configured expiration_seconds based on how many hashes you submit and the rate at which they can be processed otherwise the AWS S3 download url may expire before the binary is processed. Documentation on modifying your expiration_seconds can be found [here](https://github.com/carbonblack/cbc-binary-toolkit/wiki/Getting-Started-Out-of-the-Box).
