@@ -5,7 +5,7 @@ Binary size: 918kb
 Number of hashes:: 10000
 Time: 2:49:48.382821
 Rate: 1.0188 binary/sec
-DB size on completetion: 4mb bytes
+DB size on completetion: 4 Mb
 ```
 
 ### Factors
