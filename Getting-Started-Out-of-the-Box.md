@@ -151,7 +151,7 @@ For all command line options, see the [`Running Binary Analysis tool`](https://g
 
 
 # Components Included Out of the Box
-The Toolkit can be run with minimal configuration out of the box. Here is an example an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
+The Toolkit can be run with minimal configuration out of the box. Here is an example **Analysis Utility** that uses a **Built-in State Management Database** and **YARA Analysis Engine** to show what is possible. 
 
 ### How the Analysis Utility example steps through execution
 The example analysis utility:

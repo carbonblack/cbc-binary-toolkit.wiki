@@ -5,25 +5,20 @@ This section includes
 
 **2. [Credentials in Configuration File](#credentials-in-configuration-file)**
 
-If you have already set up CBAPI, skip ahead to [Getting Started Out of the Box.](./getting-started-out-of-the-box)
+If you have already set up the CBC Python SDK, skip ahead to [Getting Started Out of the Box.](./getting-started-out-of-the-box)
 ## Creating an API Key
-The Toolkit uses CBAPI to communicate with the Carbon Black Cloud via an API Key. The Toolkit will communicate with the Unified Binary Store (UBS) and ThreatHunter Feeds, so your API Key must have access to UBS and Feeds.
+The Toolkit uses the CBC Python SDK to communicate with the Carbon Black Cloud via an API Key. The Toolkit will communicate with the Unified Binary Store (UBS) and Enterprise EDR Feeds, so your API Key must have access to UBS and Feeds.
 
-This can be achieved by creating a key with `API` Access Level Type, or with a Custom (RBAC) Access Level with `threathunter.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. 
+This can be achieved by creating a key with a Custom (RBAC) Access Level with `org.feeds` , `ubs.org.sha256` and `ubs.org.file` permissions. 
 
-### Option 1: Create an API Key with `API` Access Level
-Use the preset `API` Access Level Type to create a new API Key.
-#### `Settings -> API Access -> API Keys Tab -> + Add API Key -> Access Level Type Dropdown [API]`
-![Creating an API Key in the console](https://github.com/carbonblack/cbc-binary-toolkit/wiki/images/createAPIKey.gif)
-
-### Option 2: Create a Custom (RBAC) Access Level
+### Create a Custom (RBAC) Access Level
 **Step 1. Create a Custom Access Level.**
 
 #### `Settings -> API Access -> Access Levels Tab -> + Add Access Level`
 Select the following permissions:
 | Dot Notation Name for Permission | Access Levels | 
 | ------------ | ----------- |
-| `threathunter.feeds` | `READ` and `UPDATE` | 
+| `org.feeds` | `READ` and `UPDATE` | 
 | `ubs.org.sha256` | `READ` | 
 | `ubs.org.file` | `READ` |
 

@@ -25,6 +25,13 @@ Schema defining the response expected from the [`/metadata` route]([https://deve
 #### Carbon Black Cloud
 Cloud-native endpoint protections platform (EPP) that provides what you need to secure your endpoints using a single, lightweight agent and an easy-to-use console. Formerly called the Predictive Security Cloud.
 
+#### Carbon Black Cloud Python SDK (CBC SDK)
+Python library for Carbon Black Cloud.
+
+#### CBAPI
+The original Python SDK for Carbon Black Cloud.  Now deprecated for Carbon Black Cloud and replaced by CBC SDK.
+CBAPI is supported for EDR (previously CB Response) and App Control (previously CB Protection).
+
 #### Checkpoint
 Identifier of where a hash is in the binary analysis workflow. 
 

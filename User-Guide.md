@@ -8,9 +8,9 @@ Review the [troubleshooting](./Troubleshooting) section if something isn't worki
 ## In what order should I follow the guide?
 Generally,
 
-1. Install [CBAPI-Python](https://github.com/carbonblack/cbapi-python#getting-started) via pip, if you don't already have it
-    - `pip install cbapi`
-    - follow the [CBAPI-Python README](https://github.com/carbonblack/cbapi-python) for setup instructions
+1. Install [CBC Python SDK](https://github.com/carbonblack/carbon-black-cloud-sdk-python) via pip, if you don't already have it
+    - `pip install carbon-black-cloud-sdk`
+    - follow the [CBC Python SDK README](pip install carbon-black-cloud-sdk) for setup instructions
 2. Install the toolkit via pip
     - `pip install cbc-binary-toolkit`
 3. [Configure API Access](./API-Access)
